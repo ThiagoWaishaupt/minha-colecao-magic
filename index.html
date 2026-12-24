@@ -1725,7 +1725,7 @@ document.addEventListener('keydown', (x) => {
 });
 // ---------- O céu na tela grande: uma nebulosa que se forma e se desfaz bem devagar ----------
 // A placa de vídeo desenha as nuvens. Atrás do vidro vai a mesma nebulosa, só com as formas largas: é o desfoque
-const CEU = { gl: null, raf: 0, ult: 0, on: false, k: .62, ant: 0, dt: [], passo: 31 }, relogio = () => performance.now() / 1000;
+const CEU = { gl: null, raf: 0, ult: 0, on: false, k: .62, n: 0, dt: [], px: new Uint8Array(4), passo: 31 }, relogio = () => performance.now() / 1000;
 const NUVEM = `precision highp float;uniform vec2 px;uniform vec4 q;uniform float t,prop,fina;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -1779,11 +1779,14 @@ function pintaCeu(t) {
 function andaCeu(t) {
   CEU.raf = 0; if (!CEU.gl || !grande.matches || calmo.matches) return;
   CEU.raf = requestAnimationFrame(andaCeu);
-  // Computador mais lento: desenha com menos pontos. Se nem assim der, com menos quadros
-  const dt = t - CEU.ant; CEU.ant = t; if (dt < 400) CEU.dt.push(dt);
-  if (CEU.dt.length > 90) { const m = soma(CEU.dt, (x) => x) / CEU.dt.length; CEU.dt = []; if (m > 27) { if (CEU.k < .33) CEU.passo = 64; else { CEU.k *= .72; tamCeu(); CEU.ult = 0; } } }
   if (t - CEU.ult < CEU.passo || $('dialog[open]')) return;
-  CEU.ult = t; pintaCeu(relogio());
+  CEU.ult = t; const t0 = performance.now(); pintaCeu(relogio());
+  // De vez em quando mede quanto o desenho custa. Computador lento: menos pontos e, se nem assim der, menos quadros
+  if (++CEU.n % 12) return;
+  CEU.gl.readPixels(0, 0, 1, 1, CEU.gl.RGBA, CEU.gl.UNSIGNED_BYTE, CEU.px); CEU.dt.push(performance.now() - t0);
+  if (CEU.dt.length < 7) return;
+  const m = CEU.dt.sort((a, b) => a - b)[3]; CEU.dt = [];
+  if (m > 12) { if (CEU.k < .33) CEU.passo = 64; else { CEU.k *= .72; tamCeu(); CEU.ult = 0; } }
 }
 function ceu() { if (!grande.matches) return; if (!CEU.gl && !CEU.on) { CEU.on = true; ligaCeu(); } if (CEU.gl) { medeCeu(); pintaCeu(relogio()); if (!CEU.raf) CEU.raf = requestAnimationFrame(andaCeu); } }
 addEventListener('resize', () => { clearTimeout(CEU.tm); CEU.tm = setTimeout(ceu, 120); }); grande.addEventListener('change', ceu); calmo.addEventListener('change', ceu); requestAnimationFrame(ceu);
