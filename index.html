@@ -454,7 +454,7 @@ nav{position:fixed;inset:auto 0 0;padding:0 8px calc(8px + env(safe-area-inset-b
 #dlgc{padding:16px 12px}
 }
 /* ---------- Aba Decks na tela grande: uma janela de vidro no meio ---------- */
-#fundo{display:none}
+#fundo,#vidro{display:none}
 @media(min-width:1001px){
 html:has(.pn){scrollbar-gutter:auto;background:#2b0f55}
 body:has(.pn){--mut:#d3c5e0;--fio:#ffffff21;--sans:"Alegreya Sans","Segoe UI",sans-serif;--suave:cubic-bezier(.22,1,.36,1);display:grid;grid-template:auto minmax(0,1fr)/min(1480px,90vw);justify-content:center;box-sizing:border-box;height:100vh;min-height:620px;padding:5vh 0;background:none}
@@ -697,6 +697,13 @@ body:has(.pn) .cin .bt{min-height:44px;border-color:transparent;background:#ffff
 body:has(.pn) #palco{background:radial-gradient(75% 80% at 50% 50%,#8238ad,#431873 62%,#2a0f52)}body:has(.pn) #palco::before{background:linear-gradient(90deg,#fff0,#ffffff80,#fff0)}
 body:has(.pn) .vid{background:#1a0830b3}body:has(.pn) .rot{background:#fff;color:#2b0f3d}body:has(.pn) .tras{border-color:#ffffff8c}body:has(.pn) .fch{border-color:#ffffff8c;background:linear-gradient(160deg,#6b3192,#2f1156)}
 body:has(.pn) .ct .pt{color:#2b0f3d}body:has(.pn) .ct .pt.mais{background:#ffb3d9}body:has(.pn) .ct.esc::after{border-color:#ffd0e8;background:#ffb3d924;box-shadow:0 0 22px #ff9fd899,inset 0 0 18px #ff9fd866}
+/* ---------- O céu: nebulosa ---------- */
+#fundo.gl i,#fundo:not(.gl) :is(canvas,#pisca){display:none}#fundo canvas,#pisca{position:absolute}#ceu{inset:0;width:100%;height:100%;animation:surge 1.4s ease-out}
+#estrelas{left:-60px;top:-40px;animation:estrelas 190s ease-in-out infinite alternate;will-change:transform}@keyframes estrelas{from{transform:translate(-46px,24px)}to{transform:translate(46px,-24px)}}
+#pisca{inset:0}#pisca b{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2);opacity:0;background:radial-gradient(closest-side,#fff,#ffd3ec 22%,#ff9fd866 40%,#ff9fd800);animation:cintila ease-in-out infinite alternate}@keyframes cintila{0%,35%{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+body.ceu:has(.pn) #vidro{display:block;grid-area:1/1/3/2;z-index:-1;width:100%;height:100%;min-height:0;border-radius:28px;pointer-events:none;animation:surge 1.4s ease-out}
+body:has(dialog[open]) #fundo *{animation-play-state:paused}
+body.ceu:has(.pn)::before{background:#1a083014}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important;animation:none!important}}
 
@@ -704,6 +711,7 @@ body:has(.pn) .ct .pt{color:#2b0f3d}body:has(.pn) .ct .pt.mais{background:#ffb3d
 </head>
 <body>
 <div id="fundo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="vidro" aria-hidden="true"></canvas>
 <nav class="faixa" aria-label="Seções"><div id="abas"><span id="marca" aria-hidden="true"></span>
 <a href="#decks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h11v15H8zM8 7H5v14h11v-2"/></svg>Decks</a>
 <a href="#colecao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Coleção</a>
@@ -1715,6 +1723,70 @@ document.addEventListener('keydown', (x) => {
   const l = $$('.pa'), i = l.findIndex((b) => b.dataset.pa === VB.k) + (x.key === 'ArrowDown' ? 1 : -1); x.preventDefault(); if (!l[i]) return;
   escolhePalavra(l[i].dataset.pa); if (x.target.matches('.pa')) l[i].focus();
 });
+// ---------- O céu na tela grande: uma nebulosa que se forma e se desfaz bem devagar ----------
+// A placa de vídeo desenha as nuvens. Atrás do vidro vai a mesma nebulosa, só com as formas largas: é o desfoque
+const CEU = { gl: null, raf: 0, ult: 0, on: false, k: .62, ant: 0, dt: [], passo: 31 }, relogio = () => performance.now() / 1000;
+const NUVEM = `precision highp float;uniform vec2 px;uniform vec4 q;uniform float t,prop,fina;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p,int k){float a=.5,v=0.;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;i++){if(i>=k)break;v+=a*n(p);p=m*p+17.3;a*=.5;}return v;}
+void main(){vec2 u=q.xy+gl_FragCoord.xy/px*q.zw,p=(u-.5)*vec2(prop,1.)*2.3;float T=t*.029;int o=fina>.5?6:3;
+vec2 a=vec2(fb(p*.8+vec2(T,1.),3),fb(p*.8+vec2(5.2,1.3-T),3));
+vec2 b=vec2(fb(p*1.15+2.1*a+vec2(1.7+T*.8,9.2),3),fb(p*1.15+2.1*a+vec2(8.3,2.8-T*.7),3));
+float f=fb(p*1.25+2.6*b-vec2(T*.5,0.),o)+(fina>.5?0.:.05),g=fb(p*2.1-1.8*b+vec2(3.1,T*.9),o)+(fina>.5?0.:.05);
+float e=p.y-.50*p.x+(a.x-.47)*1.7,faixa=exp(-e*e*1.25),d=smoothstep(.27,.88,f)*(.40+.74*faixa),luz=smoothstep(.40,.95,d);
+vec3 c=mix(vec3(.050,.020,.130),vec3(.105,.045,.275),smoothstep(1.05,.1,length(u-.5)*1.5));
+c=mix(c,vec3(.235,.105,.56),smoothstep(.04,.40,d));c=mix(c,vec3(.52,.17,.64),smoothstep(.24,.60,d)*.88);c=mix(c,vec3(.86,.29,.60),luz*(.45+.55*smoothstep(.35,.6,g)));
+c=mix(c,vec3(1.,.62,.80),smoothstep(.74,1.05,d)*.62);c+=vec3(.05,.10,.42)*smoothstep(.46,.72,b.y)*(1.-luz)*.34;
+c=mix(c,vec3(.13,.045,.27),smoothstep(.47,.25,g)*smoothstep(.10,.5,d)*(.62-.42*luz));
+if(fina<.5){c=mix(c,vec3(.115,.034,.225),.42);float l=dot(c,vec3(.3,.5,.2));c=mix(vec3(l),c,1.2);float k=max(c.r,.04)*2.1;c*=1.16*(1.-exp(-k))/k;c.b+=c.r*.13;}
+gl_FragColor=vec4(c+(h(gl_FragCoord.xy+fract(t))-.5)/170.,1.);}`;
+function ligaCeu() {
+  const z = $('#fundo'), cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (!gl) return; // sem placa de vídeo, ficam as manchas de luz
+  const peca = (tp, tx) => { const x = gl.createShader(tp); gl.shaderSource(x, tx); gl.compileShader(x); return x; }, pr = gl.createProgram();
+  gl.attachShader(pr, peca(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0,1);}')); gl.attachShader(pr, peca(gl.FRAGMENT_SHADER, NUVEM)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'v'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'v'), 2, gl.FLOAT, false, 0, 0);
+  Object.assign(CEU, { gl, cv, u: Object.fromEntries(['px', 'q', 't', 'prop', 'fina'].map((k) => [k, gl.getUniformLocation(pr, k)])), vd: $('#vidro'), est: document.createElement('canvas') });
+  cv.id = 'ceu'; CEU.est.id = 'estrelas'; z.append(cv, CEU.est); z.insertAdjacentHTML('beforeend', '<div id="pisca"></div>'); z.classList.add('gl');
+  cv.addEventListener('webglcontextlost', () => { z.classList.remove('gl'); document.body.classList.remove('ceu'); CEU.gl = null; });
+  document.body.classList.add('ceu'); medeCeu(); pintaCeu(relogio());
+}
+const tamCeu = () => { const k = Math.min(CEU.k, 1100 / innerWidth); CEU.cv.width = innerWidth * k; CEU.cv.height = innerHeight * k; };
+function medeCeu() {
+  if (!CEU.gl) return; const L = innerWidth, A = innerHeight, { vd, est } = CEU;
+  tamCeu(); vd.width = 176; vd.height = 112;
+  // Estrelas: nítidas, pintadas uma vez só. Algumas piscam, só nas margens, que é onde aparecem
+  const r = Math.min(devicePixelRatio || 1, 2), W = L + 120, H = A + 80, g = est.getContext('2d'); let s = 7; const ac = () => (s = (s * 16807) % 2147483647) / 2147483647; ac();
+  est.width = W * r; est.height = H * r; est.style.width = W + 'px'; est.style.height = H + 'px'; g.scale(r, r);
+  for (let i = W * H / 2300; i-- > 0;) { const x = ac() * W, y = ac() * H, b = ac() ** 3, t = .35 + b * 1.05; g.globalAlpha = .28 + .72 * b; g.fillStyle = ['#fff', '#ffd9ee', '#d8ceff'][ac() * 3 | 0]; g.beginPath(); g.arc(x, y, t, 0, 7); g.fill(); if (b > .75) { g.globalAlpha = .12; g.beginPath(); g.arc(x, y, t * 3.2, 0, 7); g.fill(); } }
+  const v = vd.getBoundingClientRect(), m = [v.left / L, v.top / A]; let h = '';
+  for (let i = 0; i < 34; i++) { const lado = ac() < .62, a = ac(), f = (ac() < .5 ? ac() * .86 : 1 - ac() * .86), x = lado ? (f < .5 ? ac() * m[0] : 1 - ac() * m[0]) : a, y = lado ? a : (f < .5 ? ac() * m[1] : 1 - ac() * m[1]); h += `<b style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;--t:${(5 + ac() * 9).toFixed(1)}px;animation-duration:${(3.5 + ac() * 5).toFixed(1)}s;animation-delay:-${(ac() * 8).toFixed(1)}s"></b>`; }
+  $('#pisca').innerHTML = h;
+}
+function pintaCeu(t) {
+  const { gl, u, cv, vd } = CEU, L = innerWidth, A = innerHeight, r = vd.getBoundingClientRect(); if (!r.width) return;
+  const faz = (w, h, x, y, a, b, f) => { gl.viewport(0, 0, w, h); gl.uniform2f(u.px, w, h); gl.uniform4f(u.q, x, y, a, b); gl.uniform1f(u.fina, f); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  gl.uniform1f(u.t, t + 43.4); gl.uniform1f(u.prop, L / A);
+  // O vidro: pequeno e borrado. Pinto uma sobra em volta para a borda não escurecer
+  const w = vd.width, h = vd.height, m = 14, mx = r.width / L / w, my = r.height / A / h, g = vd.getContext('2d', { alpha: false });
+  gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w + 2 * m, h + 2 * m); faz(w + 2 * m, h + 2 * m, r.left / L - m * mx, 1 - r.bottom / A - m * my, (w + 2 * m) * mx, (h + 2 * m) * my, 0); gl.disable(gl.SCISSOR_TEST);
+  g.filter = 'blur(4.5px)'; g.drawImage(cv, 0, cv.height - h - 2 * m, w + 2 * m, h + 2 * m, -m, -m, w + 2 * m, h + 2 * m);
+  faz(cv.width, cv.height, 0, 0, 1, 1, 1);
+}
+// 30 quadros por segundo bastam. Com uma carta ou cena aberta, o céu espera
+function andaCeu(t) {
+  CEU.raf = 0; if (!CEU.gl || !grande.matches || calmo.matches) return;
+  CEU.raf = requestAnimationFrame(andaCeu);
+  // Computador mais lento: desenha com menos pontos. Se nem assim der, com menos quadros
+  const dt = t - CEU.ant; CEU.ant = t; if (dt < 400) CEU.dt.push(dt);
+  if (CEU.dt.length > 90) { const m = soma(CEU.dt, (x) => x) / CEU.dt.length; CEU.dt = []; if (m > 27) { if (CEU.k < .33) CEU.passo = 64; else { CEU.k *= .72; tamCeu(); CEU.ult = 0; } } }
+  if (t - CEU.ult < CEU.passo || $('dialog[open]')) return;
+  CEU.ult = t; pintaCeu(relogio());
+}
+function ceu() { if (!grande.matches) return; if (!CEU.gl && !CEU.on) { CEU.on = true; ligaCeu(); } if (CEU.gl) { medeCeu(); pintaCeu(relogio()); if (!CEU.raf) CEU.raf = requestAnimationFrame(andaCeu); } }
+addEventListener('resize', () => { clearTimeout(CEU.tm); CEU.tm = setTimeout(ceu, 120); }); grande.addEventListener('change', ceu); calmo.addEventListener('change', ceu); requestAnimationFrame(ceu);
 
 // Inclinação e brilho seguindo o mouse
 let viva = null;
