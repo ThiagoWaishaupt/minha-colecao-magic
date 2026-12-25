@@ -390,13 +390,7 @@ body:has(#clima) #colab :is(.rar,.bt):not([aria-pressed=true]):not(:hover){backg
 #alb .item:has(.viva){position:relative;z-index:6}
 #alb .cd.viva{box-shadow:0 0 0 2px var(--amarelo),0 0 26px 3px #ff6fb5b3,0 18px 38px #000c}
 
-/* colabs: abertura do booster */
-.abre-z{position:fixed;z-index:30;inset:0;overflow:hidden;pointer-events:none}
-.abre-z>*{position:absolute}
-.abre-v{inset:0;background:radial-gradient(circle at 50% 48%,#3b1f54cc,#0e0912d9 75%)}
-.abre-t,.abre-b{transform-origin:50% 60%}
-.abre-c{left:0;top:0;opacity:0;transition:none;box-shadow:0 0 0 1px #ffffff40,0 0 30px #ffd84a4d,0 20px 44px #000c}
-.abre-l{width:min(620px,130vw);aspect-ratio:1;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff,#ffd84acc 14%,#ff6fb573 34%,transparent 64%)}
+/* faíscas */
 .fsc{position:fixed;z-index:31;width:11px;height:11px;margin:-5px;pointer-events:none;background:var(--c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 
 /* valores: brilho da campeã e cartas em viagem no mosaico */
@@ -629,8 +623,7 @@ a.dk{display:flex;align-items:center;justify-content:space-between;min-height:44
 .fav #vitx .meta{gap:7px;margin-top:8px;align-items:center}.fav #vitx .meta>span:not(.rs,.foilt){display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border-radius:99px;background:#ffffff1a;color:#f1e8f8;font-weight:500;font-size:16px;line-height:1}.fav #vitx .rs{color:#fff;margin-left:5px;font-size:18px}.fav #vitx p{font-size:18px}
 /* ---------- Aba Colabs ---------- */
 .cb>span{display:flex;align-items:center;gap:10px}.cb .tr{flex:1;height:4px;background:#ffffff26}.cb .tr i{background:var(--rosa)}.cb .tr i.cheia{background:#fff}.cb small{min-width:32px;text-align:right;font-size:15px;opacity:.85}
-.bstr{display:grid;justify-items:center;gap:10px;width:100%;margin-top:auto;padding:14px 0 6px;border:0;border-radius:18px;background:none;color:var(--mut);font-size:16px;line-height:1.1;transition:color .2s}.bstr:hover{color:#fff}
-.bstr .pk{position:static;display:block;height:clamp(150px,27vh,240px);width:auto;filter:drop-shadow(0 14px 22px #0d0219a6);transition:transform .5s var(--suave)}.bstr:hover .pk{transform:perspective(700px) translateY(-6px) rotateY(-12deg) rotateZ(1.5deg) scale(1.03)}.bstr:active .pk{transform:scale(.97)}
+
 .alb.cbx{grid-template-rows:auto auto minmax(0,1fr)}.cbx .corpo{grid-row:3;padding-top:18px}.cbx .cabe>div:first-child{display:flex;align-items:baseline;gap:14px}
 .mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 24px 2px 26px}
 .mets button{padding:11px 15px 14px;border:0;border-radius:15px;background:#ffffff0f;color:var(--mut);text-align:left;font-size:16px;line-height:1.15;transition:background .2s,color .2s,box-shadow .2s,transform .3s var(--suave)}.mets button:hover{background:#ffffff1c;color:#fff}.mets button:active{transform:scale(.98)}.mets button[aria-pressed=true]{background:#ffffff26;color:#fff;box-shadow:inset 0 0 0 1px #ffffff8c}
@@ -643,12 +636,10 @@ a.dk{display:flex;align-items:center;justify-content:space-between;min-height:44
 .pn .pg{padding:16px 16px 8px;background:linear-gradient(150deg,#40206a,#2a1149);box-shadow:inset 26px 0 26px -22px #1206239e}.pn .esq .pg,.pn .praesq .tras .pg,.pn .pradir .face:not(.tras) .pg{box-shadow:inset -26px 0 26px -22px #1206239e}
 .pn .bolso{border-radius:7px;background:#ffffff0d;box-shadow:0 0 0 1px #ffffff14}.pn .bolso::after{opacity:.55}.pn .bolso .cd.viva{box-shadow:0 0 0 2px #fff,0 0 22px 2px #ff6fb5a6,0 12px 26px #0009}
 .pn .buraco{gap:3px;border:1.5px dashed #ffffff3d;border-radius:7px;color:#cdbbe0}.pn .buraco span{font-size:clamp(12px,1.65vh,15px)}.pn .buraco small{font:700 clamp(15px,2.200vh,19px)/1 var(--sans);color:#ff9dcd}.pn .buraco:hover{border-color:#ffffffb3;background:#ffffff17}
-.pn .aneis i{border-color:#e9ddf5;box-shadow:0 2px 6px #12062399}.pn .pe{color:var(--mut)}.pn .pe .cheia{color:#fff}.pn .capa.nova{background:#1a0830;box-shadow:none!important;animation:surge .45s ease-out}.pn .capa.nova::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff33;background:linear-gradient(90deg,#12062399,#12062300 5%,#ffffff14 6%,#ffffff00 9%)}
+.pn .aneis i{border-color:#e9ddf5;box-shadow:0 2px 6px #12062399}.pn .pe{color:var(--mut)}.pn .pe .cheia{color:#fff}.pn .capa.nova{background:#1a0830;box-shadow:none!important}.pn .capa.nova::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff33;background:linear-gradient(90deg,#12062399,#12062300 5%,#ffffff14 6%,#ffffff00 9%)}
 .pn .capa.nova>img{object-fit:fill}.pn .capa.nova b{inset:81.5% 7.5% auto;height:12%;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 calc(var(--pw)*.074)/1 var(--sans);text-shadow:0 1px 10px #1206238c}
 .pn .capa.nova .logo{position:static;width:auto;height:calc(var(--pw)*.062);margin-left:calc(var(--pw)*.028);opacity:.8;vertical-align:0;object-fit:contain}
 .pn #fichr{flex:0 1 300px;width:auto;height:30px;margin:0;-webkit-appearance:none;appearance:none;background:none}.pn #fichr::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:#ffffff33}.pn #fichr::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #12062380;transition:transform .2s}.pn #fichr:hover::-webkit-slider-thumb{transform:scale(1.15)}.pn #fichr::-moz-range-track{height:4px;border-radius:9px;background:#ffffff33}.pn #fichr::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
-/* abertura do booster */
-body:has(.pn) .abre-v{background:radial-gradient(circle at 50% 48%,#4a1a78d9,#1d0836e6 75%)}body:has(.pn) .abre-c{box-shadow:0 0 0 1px #ffffff4d,0 0 40px #ff8fd066,0 24px 50px #0d0219b3}body:has(.pn) .abre-l{background:radial-gradient(circle,#fff,#ffc4e6cc 14%,#c04fff73 36%,transparent 64%)}
 /* ---------- Aba Valores ---------- */
 .cofr{padding:2px 14px 16px}.cofr p{color:var(--mut);font-size:16px;line-height:1.25}.cofr .tot{margin:3px 0 0;font:700 clamp(29px,2.500vw,37px)/1.1 var(--sans);font-variant-numeric:lining-nums;white-space:nowrap}
 .dk.vs{gap:3px;min-height:44px;align-content:center}.vs small{font-size:15px;line-height:1.2;opacity:.8}
@@ -1416,7 +1407,7 @@ function lupa(i, el) {
   lupaC = i; z.classList.add('on');
 }
 function olhaLupa() {
-  lupaP = 0; if (!$('.pn') || dlg.open || virando || booster) return lupa(null);
+  lupaP = 0; if (!$('.pn') || dlg.open || virando) return lupa(null);
   const t = lupaA?.closest?.('.tlin [data-c],.lst label,.pn .buraco,.rk [data-c]');
   if (t?.closest('.rk')) return lupa(+t.dataset.c, $('em', t));
   if (t) return lupa(t.dataset.c ? +t.dataset.c : +$('input', t).id.split('-')[1], t);
@@ -1542,7 +1533,7 @@ document.addEventListener('click', (x) => {
 // ---------- Aba Colabs na tela grande: escolhe a colab, vê o que tem e o que falta ----------
 const setCb = (p) => SIMB[p.nome] || T[p.ids[0]].set.toLowerCase();
 function colabsNova() {
-  return moldura('colabs', 'Colabs', `<div class="navl" data-mem="cb">${D.progresso.map((p, n) => { const q = p.ids.filter((i) => !T[i].falta).length; return `<button class="dk cb" data-cb="${n}"><b>${e(p.nome)}<img class="logo" src="https://svgs.scryfall.io/sets/${setCb(p)}.svg" alt=""></b><span>${barra(q, p.ids.length)}<small>${pct(q, p.ids.length)}</small></span></button>`; }).join('')}</div><button class="bstr" data-abrir><img class="pk" alt=""><span>Abrir booster</span></button>`,
+  return moldura('colabs', 'Colabs', `<div class="navl" data-mem="cb">${D.progresso.map((p, n) => { const q = p.ids.filter((i) => !T[i].falta).length; return `<button class="dk cb" data-cb="${n}"><b>${e(p.nome)}<img class="logo" src="https://svgs.scryfall.io/sets/${setCb(p)}.svg" alt=""></b><span>${barra(q, p.ids.length)}<small>${pct(q, p.ids.length)}</small></span></button>`; }).join('')}</div>`,
   '<div class="alb cbx"><div class="cabe"></div><div class="mets" role="group" aria-label="Filtrar por raridade"></div><div class="corpo"><p class="resu" aria-live="polite"></p><div id="colg"></div><div id="fich"></div></div></div>');
 }
 const pecaC = new Map();
@@ -1553,7 +1544,6 @@ function colabNova(parte) {
   if (!parte) {
     $('.cabe', alb).innerHTML = `<div><h2>${e(p.nome)}</h2><span class="mut" data-dica="Repetidas contam uma vez. Terrenos básicos não entram.">${tem.length} de ${cs.length} cartas</span></div><div class="seg" role="group" aria-label="Quais cartas mostrar"><button data-ver="faltam">Faltam</button><button data-ver="tenho">Já tenho</button><button data-ver="todas">Todas</button><button data-ver="fichario">Fichário</button></div>`;
     $('.mets').innerHTML = Object.keys(PLR).map((k) => { const x = cs.filter((c) => c.raridade === k), y = x.filter((c) => !c.falta).length; return x.length ? `<button data-rar="${k}"><span><b>${PLR[k]}</b><small>${y} de ${x.length}</small></span>${barra(y, x.length)}</button>` : ''; }).join('');
-    const pk = $('.bstr .pk'); if (pk.getAttribute('src') !== p.booster) { pk.src = p.booster; anima(pk, [{ opacity: 0, transform: 'translateY(14px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SUAVE }); }
     cascata($$('.cabe>div>*,.mets>*', alb), { y: 8, p: 28 }); encher($('.mets'));
   }
   $$('[data-ver]').forEach((b) => on(b, b.dataset.ver === C.ver)); $$('[data-rar]').forEach((b) => on(b, b.dataset.rar === C.rar));
@@ -1563,7 +1553,7 @@ function colabNova(parte) {
     z.replaceChildren(); corpo.scrollTop = 0; fichario();
     const v = $('#fich .vctl'); v.insertBefore($('#fichr'), $('#fichn'));
     $$('.bt', v).forEach((b, i) => { b.innerHTML = CHEV; b.setAttribute('aria-label', i ? 'Próxima página' : 'Página anterior'); });
-    return cascata([$('.fich'), v], { d: 40 });
+    return cascata([v], { d: 40 });
   }
   $('#fich').innerHTML = '';
   const l = (C.ver === 'faltam' ? fal : C.ver === 'tenho' ? tem : cs).filter((c) => !C.rar || c.raridade === C.rar), r = C.rar ? PLR[C.rar].toLowerCase() : 'cartas';
@@ -1579,9 +1569,8 @@ function colabNova(parte) {
   if (parte) desliza(z, antes); else cascata($$('.resu,.pc', corpo), { p: 16, d: 60 });
 }
 document.addEventListener('click', (x) => {
-  const b = x.target.closest('[data-cb],[data-abrir]'); if (!b) return;
-  if (b.dataset.cb) { if (C.n === +b.dataset.cb) return; booster?.limpa(); C.n = +b.dataset.cb; C.rar = ''; return colabNova(); }
-  abrirBooster({ dataset: { col: C.n }, querySelector: (s) => b.querySelector(s) });
+  const b = x.target.closest('[data-cb]'); if (!b || C.n === +b.dataset.cb) return;
+  C.n = +b.dataset.cb; C.rar = ''; colabNova();
 });
 // ---------- Aba Valores na tela grande: quanto vale tudo, cada deck, e quais cartas pesam mais ----------
 const VL = { s: '', v: 'grafico', m: 'colecoes', g: '' };
@@ -1799,6 +1788,7 @@ const CAPAS = ['data:image/webp;base64,UklGRpTmAABXRUJQVlA4IIjmAAAQQQSdASpcA6IEP
 const capaNova = () => { const p = D.progresso[C.n]; return `<div class="pg capa nova"><img src="${CAPAS[C.n]}" alt="" decoding="sync"><b>${e(p.nome)}<img class="logo" src="https://svgs.scryfall.io/sets/${setCb(p)}.svg" alt=""></b></div>`; };
 // Fechado, o fichário fica no centro, só com a capa. Ao abrir, desliza e mostra as duas páginas
 function abreFich() {
+  anima($('.fich'), [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: 40, easing: SUAVE });
   const c = (x) => `inset(-60px -60px -90px ${x})`;
   anima($('.fich'), [{ transform: 'translateX(-25%)', clipPath: c('calc(50% - 20px)') }, { transform: 'translateX(-11%)', clipPath: c('22%'), offset: .45 }, { transform: 'none', clipPath: c('-60px') }], { duration: 1100, delay: 900, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'backwards' });
 }
@@ -2204,7 +2194,7 @@ function rota() {
   if (dlg.open) { dlg.close(); if (origem) origem.style.visibility = ''; }
   if (dcena.open) dcena.close();
   if (p !== 'colabs') clima(null);
-  solta(); booster?.limpa(); fecharLeque(); tudo = false;
+  solta(); fecharLeque(); tudo = false;
   $('#main').innerHTML = pag[p]();
   $$('#abas a').forEach((a) => (a.hash === '#' + (p === 'favoritas' ? 'colecao' : p) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const parada = !$('#marca').style.width;
@@ -2216,7 +2206,7 @@ function rota() {
   if (p === 'glossario') { G.q = $('#g-q').value = ''; glossario(); }
   qv = (c) => c.q;
   if (p === 'valores') { V.modo = 'cartas'; V.g = ''; if ($('.pn')) pintaValores('entrada'); else { mosaico(); ranking(); } }
-  if (p === 'colabs') { colab(); preparaBoosters(); }
+  if (p === 'colabs') colab();
   if (p === 'favoritas') ligarVitrine();
   scrollTo(0, 0); entrar(); surgirMosaico(); subirPodio();
 }
@@ -2602,74 +2592,6 @@ function faiscas(x, y, n, onde = document.body) {
     onde.append(s);
     s.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(1)`, opacity: 1, offset: 0.45 }, { transform: `translate(${dx * 1.15}px,${dy + 90}px) scale(0)`, opacity: 0 }], { duration: 800 + Math.random() * 600, easing: SAI, fill: 'both' }).finished.finally(() => s.remove());
   }
-}
-
-// ---------- Booster: treme, rasga, solta as 5 melhores cartas, e elas voltam para a página ----------
-function craques(p) {
-  const l = p.ids.map((i) => T[i]).filter((c) => !c.falta).sort((a, b) => PESO[b.raridade] - PESO[a.raridade] || (valor(b) || 0) - (valor(a) || 0)).slice(0, 5);
-  return [3, 1, 0, 2, 4].map((i) => l[i]).filter(Boolean);
-}
-const preparaBoosters = () => { if (!calmo.matches) for (const p of D.progresso) for (const c of craques(p)) new Image().src = c.img; };
-// Corte em zigue-zague, no alto do pacote
-const CORTE = Array.from({ length: 15 }, (_, i) => `${(i / 14 * 100).toFixed(1)}% ${i % 2 ? 11.5 : 14}%`);
-let booster = null;
-async function abrirBooster(b) {
-  booster?.limpa();
-  const p = D.progresso[+b.dataset.col], cs = p && craques(p), pk = $('.pk', b);
-  if (calmo.matches || !cs?.length) return true;
-  const r = pk.getBoundingClientRect(), px = r.left + r.width / 2, py = r.top + r.height / 2, w = pk.offsetWidth, h = pk.offsetHeight, boca = py - h * 0.37;
-  const z = document.createElement('div'), as = [], ocultas = [];
-  let ritmo = 1, vivo = true;
-  const toca = (el, q, o) => { const a = el.animate(q, { fill: 'both', easing: SAI, ...o }); a.playbackRate = ritmo; as.push(a); return a; };
-  const espera = (l) => Promise.allSettled(l.map((a) => a.finished));
-  const pressa = () => { ritmo = 3; as.forEach((a) => a.updatePlaybackRate(3)); };
-  const eu = booster = { limpa() { if (!vivo) return; vivo = false; as.forEach((a) => a.cancel()); z.remove(); pk.style.opacity = ''; ocultas.forEach((y) => { y.style.visibility = ''; }); removeEventListener('pointerdown', pressa); if (booster === eu) booster = null; } };
-  z.className = 'abre-z'; z.setAttribute('aria-hidden', 'true');
-  const metade = (c, corte) => `<img class="${c}" src="${pk.src}" alt="" style="left:${px - w / 2}px;top:${py - h / 2}px;width:${w}px;height:${h}px;clip-path:polygon(${corte})">`;
-  const lw = Math.min(200, innerWidth * 0.3), passoL = Math.min(lw * 0.8, (innerWidth - lw - 28) / 4), cx = innerWidth / 2, cy = innerHeight * 0.48;
-  z.innerHTML = `<div class="abre-v"></div><div class="abre-l" style="left:${px}px;top:${boca}px"></div>${cs.map((c) => `<div class="cd abre-c${c.foil ? ' foil' : ''}" style="width:${lw}px"><img src="${e(c.img)}" alt=""></div>`).join('')}${metade('abre-b', [...CORTE, '100% 100%', '0% 100%'])}${metade('abre-t', ['0% 0%', '100% 0%', ...[...CORTE].reverse()])}`;
-  document.body.append(z); pk.style.opacity = 0;
-  setTimeout(() => eu.limpa(), 9000); // nunca fica presa na tela
-  setTimeout(() => { if (vivo) addEventListener('pointerdown', pressa); }, 60);
-  const [topo, baixo, luz, veu] = ['.abre-t', '.abre-b', '.abre-l', '.abre-v'].map((s) => $(s, z)), cartas = $$('.abre-c', z);
-
-  // 1. Treme, enquanto as imagens terminam de carregar
-  const treme = [topo, baixo].map((y) => toca(y, [0, -3, 4, -5, 5, -6, 4, 0].map((g, i) => ({ transform: `scale(${1 + Math.min(i, 5) * 0.025}) rotate(${g}deg)` })), { duration: 520, easing: 'linear' }));
-  toca(veu, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 250 });
-  await Promise.all([espera(treme), Promise.race([Promise.allSettled(cartas.map((y) => $('img', y).decode())), new Promise((s) => setTimeout(s, 900))])]);
-  if (!vivo) return;
-
-  // 2. Rasga: o topo sai voando, a luz escapa e as cartas saltam em leque
-  toca(topo, [{ transform: 'scale(1.1)' }, { transform: `translate(${w * 0.55}px,${-h * 0.42}px) rotate(48deg) scale(1.1)`, opacity: 1, offset: 0.55 }, { transform: `translate(${w * 0.9}px,${-h * 0.1}px) rotate(120deg) scale(1)`, opacity: 0 }], { duration: 900 });
-  toca(baixo, [{ transform: 'scale(1.1)', opacity: 1 }, { transform: 'scale(1.14,1.05)', opacity: 1, offset: 0.3 }, { transform: `translateY(${h * 0.35}px) scale(.95)`, opacity: 0 }], { duration: 1100, delay: 250 });
-  toca(luz, [{ transform: 'translate(-50%,-50%) scale(.1)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.35 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 0 }], { duration: 1300 });
-  faiscas(px, boca, 26, z);
-  const em = (x, y, g, s) => `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${g}deg) scale(${s})`;
-  const leque = cs.map((_, i) => { const k = i - (cs.length - 1) / 2; return [cx + k * passoL, cy + k * k * lw * 0.055, k * 7]; });
-  await espera(cartas.map((y, i) => {
-    const [x, t, g] = leque[i];
-    return toca(y, [{ transform: em(px, boca + h * 0.2, 0, w * 0.8 / lw), opacity: 0 }, { transform: em(px + (x - px) * 0.18, Math.max(lw * 0.5, boca - h * 0.3), g * 0.4, w / lw), opacity: 1, offset: 0.32 }, { transform: em(x, t, g, 1), opacity: 1 }], { duration: 950, delay: 60 + i * 75 });
-  }));
-  if (!vivo) return;
-  await espera([toca(z, [{}, {}], { duration: 750 })]);
-  if (!vivo) return;
-
-  // 3. O pacote volta, e cada carta vai para o lugar dela na página (ou para dentro do pacote)
-  pk.style.opacity = '';
-  toca(pk, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.34,1.45,.64,1)', fill: 'backwards' });
-  toca(veu, [{ opacity: 1 }, { opacity: 0 }], { duration: 600 });
-  const volta = pk.getBoundingClientRect();
-  await espera(cartas.map((y, i) => {
-    const [x, t, g] = leque[i], alvo = $(`#colg [data-c="${cs[i].i}"],.fich [data-c="${cs[i].i}"]`), a = alvo?.getBoundingClientRect(), o = { duration: 700, delay: i * 55, easing: 'cubic-bezier(.5,0,.2,1)' };
-    if (!a?.width) return toca(y, [{ transform: em(x, t, g, 1), opacity: 1 }, { opacity: 1, offset: 0.75 }, { transform: em(volta.left + volta.width / 2, volta.top + volta.height / 2, 0, w * 0.5 / lw), opacity: 0 }], o);
-    alvo.style.visibility = 'hidden'; ocultas.push(alvo);
-    const fim = toca(y, [{ transform: em(x, t, g, 1) }, { transform: em(a.left + a.width / 2, Math.min(Math.max(a.top + a.height / 2, -a.height), innerHeight + a.height), 0, a.width / lw) }], o);
-    fim.finished.then(() => { alvo.style.visibility = ''; y.style.visibility = 'hidden'; }, () => {});
-    return fim;
-  }));
-  if (!vivo) return;
-  eu.limpa();
-  return true; // chegou ao fim sem ser interrompido
 }
 
 // ---------- Pódio: os degraus sobem do 3º ao 1º ----------
