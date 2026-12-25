@@ -410,6 +410,8 @@ body:has(#clima) #colab :is(.rar,.bt):not([aria-pressed=true]):not(:hover){backg
 .lqg img.on{z-index:2;transform:translateY(-16px) rotate(calc(var(--k)*2deg)) scale(1.16);box-shadow:0 0 0 2px var(--amarelo)}
 .lqg em{position:absolute;z-index:3;left:50%;bottom:-13px;transform:translateX(-50%);padding:3px 12px;border-radius:99px;background:var(--amarelo);color:#241a00;font:700 15px/1.3 "Alegreya Sans","Segoe UI",sans-serif;white-space:nowrap}
 
+/* janela da carta: em quais decks ela está */
+.nos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}.nos>span{color:var(--mut)}.nos button{min-height:36px;padding:0 15px;border:0;border-radius:99px;background:#ffffff21;color:#fff;font-weight:700;font-size:16px;line-height:1.1;transition:background .2s,transform .3s var(--suave)}.nos button:hover{background:#ffffff40}.nos button:active{transform:scale(.96)}.nos small{color:#ff9dcd;font-size:15px}
 @media(max-width:1000px){
 .rars{grid-template-columns:1fr 1fr}
 #abas a{padding:0 14px}
@@ -694,6 +696,16 @@ a.dk{display:flex;align-items:center;justify-content:space-between;min-height:44
 .df{max-width:54ch;margin-top:14px;font-size:22px;line-height:1.36;text-wrap:pretty}
 .exn{width:fit-content;max-width:62ch;margin-top:16px;padding:12px 18px 13px;border-radius:15px;background:#ffffff12;font-size:18px;line-height:1.38;color:#eae0f2;text-wrap:pretty}.exn b{margin-right:9px;color:#ffa6d3}
 .vb .blo{margin:30px 0 0}.vb>.mut{margin-top:26px}.pn .maisc{margin-top:24px}
+/* ---------- 25/12: ajustes em Coleção, Colabs, Valores e Glossário ---------- */
+.opl{max-height:min(38vh,330px);overflow:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.nos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}.nos>span{color:var(--mut)}.nos button{min-height:36px;padding:0 15px;border:0;border-radius:99px;background:#ffffff21;color:#fff;font-weight:700;font-size:16px;line-height:1.1;transition:background .2s,transform .3s var(--suave)}.nos button:hover{background:#ffffff40}.nos button:active{transform:scale(.96)}.nos small{color:#ff9dcd;font-size:15px}
+.rl{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:38px;margin-bottom:14px}.rl .resu{margin:0}.rl .tps{margin:0 0 0 auto;flex:none}.rl[hidden]{display:none}
+.pn[data-aba=valores] aside{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.pn[data-aba=valores] .navl{align-content:start;overflow:auto;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 18px),#0000);mask:linear-gradient(#000 calc(100% - 18px),#0000);padding-bottom:14px}.pn[data-aba=valores] .prc{margin:0;padding-top:12px}
+.pn[data-aba=glossario]{grid-template-columns:clamp(268px,21vw,320px) minmax(0,1fr)}.pn[data-aba=glossario] aside{padding:0;overflow:hidden}
+.pals{height:100%;grid-template-rows:auto auto minmax(0,1fr);border:0}.gls{margin:4px 14px 2px;padding:0;display:flex}.gls button{flex:1 1 auto}
+.pls .ac{margin-bottom:2px}.pls .ach>span{font-variant-numeric:lining-nums}.pls .ac.on .ach{color:#fff}.pls .ac.on .ach b{font-weight:700}.pls .acb>div{padding:0 0 0 6px}.pls .ac.on .acb>div{padding-bottom:10px}.pls .pa[aria-pressed=true]{background:#ffffff26}
+.pss{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:p;max-width:62ch}.pss li{position:relative;padding:3px 0 3px 46px;font-size:18px;line-height:1.36;counter-increment:p;text-wrap:pretty}.pss li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff33;font-weight:700;font-size:16px;line-height:1;font-variant-numeric:lining-nums}
+.cui{margin-top:8px}.cui b{color:#ffd48a}
 /* a cena: a mesma janela de vidro */
 body:has(.pn) #dcena::backdrop{background:#1d083694;backdrop-filter:blur(16px)}
 body:has(.pn) .cin{width:min(800px,100%);padding:22px 26px 20px;border-radius:30px;background:#ffffff17;box-shadow:inset 0 0 0 1px #ffffff33,0 34px 90px #12032480}
@@ -751,6 +763,10 @@ for (const p of D.progresso) p.ids = p.cartas.map((c) => {
 const COR = { W: 'branco', U: 'azul', B: 'preto', R: 'vermelho', G: 'verde', C: 'incolor' };
 const sim = (x, alt) => `<img class="ms" src="https://svgs.scryfall.io/card-symbols/${encodeURIComponent(x.replace('/', ''))}.svg" alt="${e(alt ?? x.split('/').map((y) => COR[y] || y).join(' ou '))}">`;
 const custo = (c) => [...c.matchAll(/\{([^}]+)\}/g)].map((m) => sim(m[1])).join('');
+// Tipos de criatura, como aparecem na carta, e em português
+const SUBPT = {"Human": "Humano", "Ally": "Aliado", "Soldier": "Soldado", "Elf": "Elfo", "Dwarf": "Anão", "Warrior": "Guerreiro", "Rogue": "Ladino", "Goblin": "Goblin", "Bird": "Ave", "Spider": "Aranha", "Advisor": "Conselheiro", "Pirate": "Pirata", "Noble": "Nobre", "Avatar": "Avatar", "Villain": "Vilão", "Bear": "Urso", "Citizen": "Cidadão", "Bard": "Bardo", "Scout": "Batedor", "Beast": "Besta", "Hero": "Herói", "Wolf": "Lobo", "Cat": "Felino", "Insect": "Inseto", "Cleric": "Clérigo", "Halfling": "Pequenino", "Wizard": "Mago", "Mutant": "Mutante", "Skeleton": "Esqueleto", "Artificer": "Artífice", "Mercenary": "Mercenário", "Spirit": "Espírito", "Pilot": "Piloto", "Assassin": "Assassino", "Horror": "Horror", "Lizard": "Lagarto", "Ranger": "Patrulheiro", "Rebel": "Rebelde", "Devil": "Diabo", "Plant": "Planta", "Boar": "Javali", "Elk": "Alce", "Robot": "Robô", "Peasant": "Camponês", "Fish": "Peixe", "Zombie": "Zumbi", "Berserker": "Berserker", "Druid": "Druida", "Horse": "Cavalo", "Archer": "Arqueiro", "Dog": "Cão", "Ox": "Boi", "Faerie": "Fada", "Illusion": "Ilusão", "Merfolk": "Tritão", "Scorpion": "Escorpião", "Rat": "Rato", "Bat": "Morcego", "Crocodile": "Crocodilo", "Elemental": "Elemental", "Porcupine": "Porco-espinho", "Performer": "Artista", "Dinosaur": "Dinossauro", "Giant": "Gigante", "Mongoose": "Mangusto", "Dragon": "Dragão", "Turtle": "Tartaruga", "Shapeshifter": "Metamorfo", "Ape": "Macaco", "Goat": "Bode", "Troll": "Troll", "Mole": "Toupeira", "Badger": "Texugo", "Platypus": "Ornitorrinco"};
+const subs = (c) => (c.tipo.includes('Creature') ? c.tipo.split('—')[1]?.trim().split(/\s+/) || [] : []);
+const subPt = (k) => SUBPT[k] || k;
 const TIPOS = [['Creature', 'Criatura'], ['Land', 'Terreno'], ['Instant', 'Instant'], ['Sorcery', 'Sorcery'], ['Saga', 'Saga'], ['Equipment', 'Equipamento'], ['Vehicle', 'Veículo'], ['Artifact', 'Artefato'], ['Enchantment', 'Encantamento']];
 const PLURAL = { Criatura: 'Criaturas', Equipamento: 'Equipamentos', Artefato: 'Artefatos', Saga: 'Sagas', Instant: 'Instants', Sorcery: 'Sorceries', Encantamento: 'Encantamentos', 'Veículo': 'Veículos' };
 const tipo = (c) => (TIPOS.find(([k]) => c.tipo.includes(k)) || ['', 'Outro'])[1];
@@ -776,31 +792,31 @@ const GL = {
   Flash: ['Lampejo', 'Pode ser jogada a qualquer momento, até no turno do oponente.'],
   Hexproof: ['Resistência a magia', 'O oponente não pode mirar nela.'],
   Defender: ['Defensor', 'Não pode atacar, só bloquear.'],
-  Ward: ['Salvaguarda', 'Se o oponente mirar nela sem pagar o custo extra, a mágica é anulada.'],
+  Ward: ['Salvaguarda', "Protege a criatura: para mirar nela, o oponente paga a mais."],
   Prowess: ['Destreza', 'Ganha +1/+1 no turno quando você joga algo que não é criatura.'],
-  Aventura: ['', 'Jogue a parte pequena primeiro. A carta vai para o exílio e depois você pode jogar a criatura de lá.'],
-  Saga: ['', 'Faz o efeito I ao entrar e avança um capítulo por turno, depois que você compra a carta. No fim, vai para o cemitério.'],
-  Amass: ['', 'Põe marcadores +1/+1 no seu Exército. Se não tiver um, cria um primeiro.'],
+  Aventura: ['', "Uma carta que vale por duas: uma mágica pequena e uma criatura."],
+  Saga: ['', "Conta uma história em capítulos: um por turno, cada um com o seu efeito."],
+  Amass: ['', "Cria um Exército, uma criatura só, que vai ficando cada vez maior."],
   Treasure: ['Tesouro', 'Ficha que você sacrifica para gerar 1 mana de qualquer cor.'],
   Food: ['Comida', 'Ficha: pague 2, vire e sacrifique para ganhar 3 de vida.'],
   Raid: ['Incursão', 'Ganha um bônus se você já atacou neste turno.'],
   Scry: ['Vidência', 'Olhe as cartas do topo do deck e escolha quais ficam e quais vão para baixo.'],
-  Recruit: ['', 'Compre uma carta e descarte uma. Se a descartada não for terreno, crie um Soldado 1/1.'],
-  Landcycling: ['', 'Swampcycling, Mountaincycling e Forestcycling: pague e descarte a carta para buscar um terreno daquele tipo.'],
+  Recruit: ['', "Troque uma carta da mão por outra e, com sorte, ganhe um Soldado 1/1."],
+  Landcycling: ['', "Troca a carta da mão por um terreno do deck."],
   Landfall: ['', 'Ativa sempre que um terreno seu entra em campo.'],
-  Equip: ['Equipar', 'Pague o custo para prender o equipamento em uma criatura sua.'],
-  Crew: ['Tripular', 'Vire criaturas com a força indicada para o veículo virar criatura no turno.'],
+  Equip: ['Equipar', "Prende a arma em uma criatura sua, que fica mais forte."],
+  Crew: ['Tripular', "Suas criaturas ligam o veículo, e ele vira criatura até o fim do turno."],
   Flashback: ['Recapitular', 'Pode ser jogada do cemitério pelo custo indicado. Depois é exilada.'],
-  Unleash: ['', 'Pode entrar com um marcador +1/+1, mas enquanto tiver um ela não pode bloquear.'],
-  Regenerate: ['Regenerar', 'Salva a criatura da próxima destruição no turno. Ela vira e sai do combate.'],
+  Unleash: ['', "Você escolhe: mais forte, mas sem poder bloquear."],
+  Regenerate: ['Regenerar', "Salva a criatura uma vez, quando ela fosse destruída neste turno."],
   Fight: ['Lutar', 'Duas criaturas causam dano uma à outra, fora do combate.'],
-  Storied: ['', 'Com três ou mais artefatos, lendas ou sagas, você ganha o bônus até o fim do jogo.'],
+  Storied: ['', "Junte três cartas especiais na mesa uma vez, e o bônus fica ligado até o fim da partida."],
   Ferocious: ['Ferocidade', 'Ativa se você tiver uma criatura com força 4 ou mais.'],
-  Explore: ['Explorar', 'Revele a carta do topo. Terreno vai para a mão; outra carta faz a criatura crescer.'],
-  Earthbend: ['', 'Um terreno seu vira criatura e ganha marcadores +1/+1. Se morrer, volta virado.'],
-  Firebending: ['', 'Gera mana vermelha quando a criatura ataca. Ela dura até o fim do combate.'],
-  Waterbend: ['', 'Suas criaturas e artefatos podem virar para ajudar a pagar, 1 mana cada.'],
-  Airbend: ['', 'Exila o alvo. O dono pode jogá-lo de novo pagando 2.'],
+  Explore: ['Explorar', "Espia o topo do deck: ou você ganha um terreno, ou a criatura cresce."],
+  Earthbend: ['', "Um terreno seu vira criatura e continua gerando mana."],
+  Firebending: ['', "A criatura gera mana vermelha quando ataca."],
+  Waterbend: ['', "Suas criaturas e artefatos ajudam a pagar o custo."],
+  Airbend: ['', "Tira a carta da mesa, mas o dono pode trazê-la de volta."],
   Enchant: ['Encantar', 'A carta fica presa ao alvo, quase sempre uma criatura, e age enquanto estiver lá.'],
   Mill: ['Triturar', 'Cartas do topo do deck vão direto para o cemitério.'],
   Transform: ['Transformar', 'A carta vira para o outro lado e passa a ser o que está escrito lá.'],
@@ -809,12 +825,12 @@ const GL = {
   Cycling: ['Reciclar', 'Pague o custo e descarte a carta da mão para comprar outra.'],
   Kicker: ['Reforçar', 'Pague um custo extra ao jogar a carta para ganhar um efeito melhor.'],
   Clue: ['Pista', 'Ficha: pague 2 e sacrifique para comprar uma carta.'],
-  'Job select': ['', 'O equipamento entra com um Herói 1/1 e já vem preso nele.'],
-  Tiered: ['', 'Ao jogar a carta, escolha um dos níveis e pague o custo extra dele.'],
-  'Stun counter': ['Marcador de atordoamento', 'Quando a carta fosse desvirar, ela perde um desses marcadores e continua virada.'],
-  'The Ring tempts you': ['O Anel tenta você', 'Escolha uma criatura sua para ser a Portadora do Anel. Ela fica lendária e não pode ser bloqueada por criaturas de força maior. A cada nova tentação, ganha mais um bônus.'],
-  Mayhem: ['', 'Se você descartou a carta neste turno, pode jogá-la do cemitério pelo custo indicado.'],
-  'Web-slinging': ['', 'Pague o custo menor e devolva para a mão uma criatura sua que esteja virada.'],
+  'Job select': ['', "O equipamento já entra com um Herói 1/1 segurando ele."],
+  Tiered: ['', "Você escolhe a força da mágica: quanto mais paga, maior o efeito."],
+  'Stun counter': ['Marcador de atordoamento', "A criatura fica presa: não desvira enquanto tiver esse marcador."],
+  'The Ring tempts you': ['O Anel tenta você', "Uma criatura sua vira a Portadora do Anel. A cada vez que isso acontece, ela ganha mais um bônus, nesta ordem:"],
+  Mayhem: ['', "Descartou a carta neste turno? Você ainda pode jogá-la do cemitério."],
+  'Web-slinging': ['', "Jogue a carta por um custo menor, devolvendo para a mão uma criatura sua que esteja virada."],
 };
 // Um exemplo curto para cada palavra
 const EX = {
@@ -822,7 +838,7 @@ const EX = {
   Menace: 'Se o oponente só tem uma criatura, ele não consegue bloquear.',
   Trample: 'Uma 5/5 bloqueada por uma 2/2 ainda causa 3 de dano ao jogador.',
   'First strike': 'Uma 3/1 luta com uma 3/3: ela mata primeiro e sobrevive.',
-  'Double strike': 'Uma 2/2 que não foi bloqueada causa 4 de dano.',
+  'Double strike': "Iron Hills Blacksmith com o machado tem força 2 e causa 4 de dano.",
   Haste: 'Sem ímpeto, a criatura só pode atacar no seu próximo turno.',
   Deathtouch: 'Uma 1/1 com isso bloqueia uma 8/8, e as duas morrem.',
   Raid: 'Ataque primeiro e jogue a carta depois do combate.',
@@ -835,12 +851,12 @@ const EX = {
   Hexproof: 'Uma mágica do oponente que destrói a criatura alvo não pode escolhê-la.',
   Defender: 'Uma 2/3 com isso segura o ataque do oponente, mas não ataca de volta.',
   Ward: 'Com ward 3, o oponente paga 3 a mais ou a mágica dele é anulada.',
-  Regenerate: 'Ative antes de ela ser destruída, por exemplo durante o combate.',
+  Regenerate: "Twisted Abomination: pague 1 mana preta depois do bloqueio, e ela sobrevive.",
   Flash: 'O oponente ataca, e você põe a criatura em campo na hora para bloquear.',
-  Aventura: 'Uma carta, duas jogadas: primeiro a mágica, depois a criatura.',
-  Saga: 'Neste turno acontece o I, no seu próximo o II, e assim por diante.',
+  Aventura: "Smaug: use Spew Flame para causar 5 de dano e, mais tarde, jogue o dragão.",
+  Saga: "The Misty Mountains Cold cria um Tesouro em cada capítulo.",
   Scry: 'Com vidência 2, olhe duas cartas: a boa fica em cima, a ruim vai para baixo.',
-  Explore: 'Se não for terreno, você decide: a carta fica no topo ou vai para o cemitério.',
+  Explore: "Já tem terrenos demais? Mande a carta ruim para o cemitério e compre outra no próximo turno.",
   Landcycling: 'Faltou terreno? Com Swampcycling, troque a carta por um Pântano do deck.',
   Flashback: 'Use uma vez da mão e mais uma do cemitério.',
   Prowess: 'Jogou um instant, sua 2/2 vira 3/3 até o fim do turno.',
@@ -853,13 +869,13 @@ const EX = {
   Equip: 'Se a criatura morrer, o equipamento fica em campo para outra usar.',
   Enchant: 'Se a criatura sair de campo, o encantamento vai para o cemitério.',
   Crew: 'Crew 2: vire uma criatura de força 2 ou duas de força 1.',
-  Amass: 'Amass Goblins 2 sem ter um Exército cria um Goblin 2/2.',
+  Amass: "Amass 2 cria um Exército 2/2. Um Amass 3 depois, e ele vira 5/5.",
   Recruit: 'Descartou uma criatura, ganha um Soldado. Descartou um terreno, não ganha.',
-  Storied: 'Um equipamento, uma saga e uma criatura lendária já completam três.',
-  Earthbend: 'Earthbend 2: o terreno vira uma criatura 2/2 que já pode atacar e ainda gera mana.',
-  Firebending: 'Firebending 1: atacou, ganhou 1 mana vermelha para gastar no combate.',
-  Waterbend: 'Custa 5 e você só tem 3 terrenos? Vire duas criaturas para completar.',
-  Airbend: 'Tire um bloqueador da frente na hora de atacar.',
+  Storied: "Well-Worn Spatula, o machado do Iron Hills Blacksmith e o Ori, que é lendário: já são três.",
+  Earthbend: "Earthbend 2: um terreno vira uma criatura 2/2 que já pode atacar.",
+  Firebending: "Com Firebending 2, ataque e use as 2 manas em um instant no meio do combate.",
+  Waterbend: "Waterbend 5: vire duas criaturas e um equipamento, e pague só 2 de mana.",
+  Airbend: "Tire um bloqueador da frente na hora de atacar, ou salve uma criatura sua que ia morrer.",
   Surveil: 'Com vigiar 2, a carta ruim vai para o cemitério e a boa fica no topo.',
   Cycling: 'Airship Crash sem alvo na mesa? Pague 2 e troque por outra carta.',
   Kicker: 'Whoosh! custa 2. Por 4, você também compra uma carta.',
@@ -869,7 +885,7 @@ const EX = {
   'Stun counter': 'Com um marcador, a criatura perde a próxima chance de desvirar.',
   'The Ring tempts you': 'Sua Portadora é 2/2: uma 3/3 do oponente não consegue bloqueá-la.',
   Mayhem: 'Descartou Raging Goblinoids? Jogue por 3 em vez de 5, no mesmo turno.',
-  'Web-slinging': 'Ataque com uma criatura, devolva-a para a mão e jogue o Homem-Aranha por 1.',
+  'Web-slinging': "Ataque com o Iron Hills Blacksmith, devolva-o e jogue o Spider-Man, Web-Slinger por 1. Depois baixe o Blacksmith e ganhe outro machado.",
 };
 // Termos do jogo: [português, inglês, explicação, exemplo, como aparece no texto das cartas]
 const BAS = [
@@ -889,6 +905,35 @@ const BAS = [
   ['Anular', 'Counter', 'Cancela a mágica antes de ela acontecer. Ela vai para o cemitério.', 'O oponente joga um dragão, você anula, e ele nunca entra em campo.', /\bcounter (it|target|that)/i],
   ['Lendária', 'Legendary', 'Você só pode ter em campo uma com o mesmo nome.', 'Se baixar a segunda Orcrist, escolha uma para ficar.', /^Legendary/],
 ];
+// Palavras difíceis, explicadas em passos. cuidado: o que mais confunde quem está começando
+const COMO = {
+  Storied: { passos: ['Tenha na mesa uma carta com Storied.', 'Junte três cartas entre artefatos, lendárias e sagas, em qualquer mistura.', 'Pronto: o bônus liga e não desliga mais, mesmo que o oponente destrua tudo.'], cuidado: 'Cada carta conta uma vez só. A Orcrist é artefato e lendária, mas vale 1.' },
+  Recruit: { passos: ['Compre uma carta.', 'Descarte uma carta da mão.', 'Se a descartada não for terreno, você ganha um Soldado 1/1.'], cuidado: 'Descarte a carta menos útil. Se ela for terreno, você fica sem o Soldado.' },
+  Amass: { passos: ['Se você não tem um Exército, a carta cria um 0/0.', 'Ele ganha tantos marcadores +1/+1 quanto o número da carta.', 'No próximo Amass, o mesmo Exército cresce mais.'], cuidado: 'Tudo fica em uma criatura só. Se ela for destruída, você perde todos os marcadores.' },
+  Saga: { passos: ['Ao entrar, acontece o capítulo I.', 'A cada turno seu, depois de comprar a carta, ela passa para o próximo capítulo.', 'Depois do último, vai para o cemitério.'], cuidado: 'Algumas não vão para o cemitério: viram criatura, como The Legend of Kyoshi.' },
+  Aventura: { passos: ['Da mão, jogue primeiro a parte pequena.', 'A carta vai para o exílio, e não para o cemitério.', 'Mais tarde, jogue a criatura de lá, pagando o custo dela.'], cuidado: 'Se você jogar a criatura direto da mão, perde a chance de usar a parte pequena.' },
+  Earthbend: { passos: ['Escolha um terreno seu. Ele vira uma criatura 0/0 que já pode atacar.', 'Ele ganha tantos marcadores +1/+1 quanto o número da carta.', 'Se morrer ou for exilado, volta para a mesa como terreno, virado.'], cuidado: 'Se atacar com ele, ele vira, e você não usa a mana dele naquele turno.' },
+  Firebending: { passos: ['Ataque com a criatura.', 'Você ganha tanta mana vermelha quanto o número da carta.', 'Gaste antes de o combate acabar.'], cuidado: 'No combate só dá para gastar com habilidades ou cartas rápidas, como instants.' },
+  Waterbend: { passos: ['O número depois da palavra é o custo.', 'Vire criaturas e artefatos seus: cada um paga 1.', 'O que faltar, pague com mana.'], cuidado: 'Criatura virada não bloqueia. Mas quem chegou neste turno já pode ajudar a pagar.' },
+  Airbend: { passos: ['A carta escolhida vai para o exílio.', 'Enquanto estiver lá, o dono pode jogá-la de novo pagando só 2.'], cuidado: 'Fichas não voltam: elas somem para sempre.' },
+  'The Ring tempts you': { passos: ['Ela fica lendária e não pode ser bloqueada por criaturas de força maior.', 'Quando ela ataca, você compra uma carta e descarta uma.', 'Quem bloquear a Portadora é sacrificado no fim do combate.', 'Quando ela causa dano ao oponente no combate, ele perde mais 3 de vida.'], cuidado: 'A cada vez você pode escolher outra Portadora. Os bônus vão junto.' },
+  Equip: { passos: ['Pague para baixar o equipamento na mesa.', 'Pague o custo de Equip e escolha uma criatura sua.', 'Para passar a arma para outra criatura, pague o Equip de novo.'], cuidado: 'Só dá para equipar no seu turno, antes ou depois do combate.' },
+  Crew: { passos: ['O número é a força que você precisa juntar.', 'Vire criaturas suas até chegar nessa força.', 'O veículo vira criatura até o fim do turno e pode atacar ou bloquear.'], cuidado: 'O veículo não ataca no turno em que chegou. Já uma criatura recém-chegada pode tripular.' },
+  'Job select': { passos: ['Baixe o equipamento.', 'Ele cria um Herói 1/1 e já entra preso nele, sem você pagar o Equip.'], cuidado: 'Se o Herói morrer, a arma continua na mesa. Aí, para usar em outra criatura, pague o Equip.' },
+  Ward: { passos: ['O oponente escolhe a sua criatura como alvo.', 'Ele precisa pagar o custo da Salvaguarda.', 'Se não pagar, a mágica dele é anulada.'], cuidado: 'Não protege do que não escolhe alvo, como um efeito que atinge todas as criaturas.' },
+  Explore: { passos: ['Revele a carta do topo do deck.', 'É terreno? Vai para a sua mão.', 'Não é? A criatura ganha um marcador +1/+1, e você decide se a carta fica no topo ou vai para o cemitério.'] },
+  Scry: { passos: ['Olhe as cartas do topo do deck. O número diz quantas.', 'Deixe no topo as que você quer comprar.', 'Mande as outras para o fundo.'] },
+  Surveil: { passos: ['Olhe as cartas do topo do deck. O número diz quantas.', 'Deixe no topo as que você quer comprar.', 'Mande as outras para o cemitério.'] },
+  Landcycling: { passos: ['Pague o custo e descarte a carta da mão.', 'Procure no deck um terreno do tipo indicado e ponha na mão.', 'Embaralhe o deck.'] },
+  Regenerate: { passos: ['Pague antes de a criatura ser destruída.', 'Quando ela fosse destruída neste turno, ela vira, sai do combate e continua viva.'], cuidado: 'Não salva de exílio nem de sacrifício.' },
+  Unleash: { passos: ['Ao entrar, você decide se ela ganha um marcador +1/+1.', 'Com marcador, ela fica mais forte, mas não pode bloquear.', 'Sem marcador, ela bloqueia normalmente.'] },
+  'Stun counter': { passos: ['A criatura está virada e com o marcador.', 'Na hora de desvirar, ela perde um marcador e continua virada.', 'Quando não sobrar nenhum, ela volta a desvirar.'] },
+  Mayhem: { passos: ['Descarte a carta com algum efeito.', 'No mesmo turno, jogue-a do cemitério pagando o custo de Mayhem.'], cuidado: 'Passou o turno, perdeu a chance.' },
+  'Web-slinging': { passos: ['Ataque com uma criatura. Ela fica virada.', 'Depois do combate, pague o custo de Web-slinging e devolva essa criatura para a mão.', 'A carta nova entra na mesa.'], cuidado: 'A criatura devolvida precisa estar virada. Escolha uma que faça algo ao entrar, para usar de novo.' },
+  'b-Enjoo de invocação': { passos: ['A criatura chega: neste turno ela só pode bloquear.', 'No seu próximo turno, ela já pode atacar e virar.'], cuidado: 'Quem tem Ímpeto não passa por isso e ataca na hora.' },
+  'b-Alvo': { passos: ['Ao jogar a carta, aponte o que ela vai atingir.', 'Se o alvo sumir antes de a mágica acontecer, ela não faz nada.'], cuidado: 'Quase sempre, a carta só escolhe alvo se tiver a palavra "target" no texto.' },
+};
+
 const GRUPOS = [
   ['Atacar', 'M14 4h6v6M20 4L9 15M6 12l6 6M4 20l4-4', ['Flying', 'Menace', 'Trample', 'First strike', 'Double strike', 'Haste', 'Deathtouch', 'Raid', 'Unleash', 'Fight', 'Ferocious']],
   ['Proteger', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z', ['Reach', 'Vigilance', 'Lifelink', 'Hexproof', 'Ward', 'Defender', 'Regenerate']],
@@ -1316,7 +1361,7 @@ function guia(z, alvo) {
   if (z.dataset.mem) guia[z.dataset.mem] = { transform: g.style.transform, width: g.style.width, height: g.style.height };
   if (novo) { g.offsetWidth; g.style.transition = ''; }
 }
-const guias = () => { if ($('.pn')) for (const z of $$('.pn[data-aba=decks] aside,.pn .navl,.pn .seg,.pn .tps,.pn .pls')) guia(z, $('[aria-pressed=true],[aria-current=page]', z)); };
+const guias = () => { if ($('.pn')) for (const z of $$('.pn[data-aba=decks] aside,.pn .navl,.pn .seg,.pn .tps')) guia(z, $('[aria-pressed=true],[aria-current=page]', z)); };
 // A coleção que mais aparece no deck, sem contar os terrenos básicos
 const SIMB = { 'O Hobbit': 'hob', Avatar: 'tla', 'Final Fantasy': 'fin' };
 function marcaDeck(d) {
@@ -1481,11 +1526,13 @@ const navCol = (fav) => `<div class="navl" data-mem="col"><a class="dk" href="#c
 const moldura = (aba, tit, lado, meio) => `<section class="pn" data-aba="${aba}"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${tit}</h1><aside>${lado}</aside>${meio}<div id="lupa" aria-hidden="true"></div><div id="dica" aria-hidden="true"></div></section>`;
 function colecaoNova() {
   const n = (f) => qts(D.cartas.filter(f)), ts = [...new Set(D.cartas.map(tipo))].sort((a, b) => n((c) => tipo(c) === b) - n((c) => tipo(c) === a)), cs = [...new Set(D.cartas.map(colec))].sort((a, b) => n((c) => colec(c) === b) - n((c) => colec(c) === a) || a.localeCompare(b));
+  const ss = [...new Set(D.cartas.flatMap(subs))].sort((a, b) => n((c) => subs(c).includes(b)) - n((c) => subs(c).includes(a)) || subPt(a).localeCompare(subPt(b)));
   const op = (k, v, r, q, ic = '') => `<button class="op" data-fi="${k}" data-vl="${e(v)}"${r.length > 20 ? ` title="${e(r)}"` : ''}>${ic}<span>${e(r)}</span><small>${q}</small></button>`;
   const icone = (s) => `<img src="https://svgs.scryfall.io/sets/${SIMB[s] || D.cartas.find((c) => colec(c) === s).set.toLowerCase()}.svg" alt="">`;
   const dobra = (k, r, l) => `<div class="ac" data-ac="${k}"><button class="ach" data-abre="${k}" aria-expanded="false"><b>${r}</b><span></span>${CHEV}</button><div class="acb"><div>${l}</div></div></div>`;
   return moldura('colecao', 'Coleção', navCol(false) + `<div class="flt"><div class="cr6" role="group" aria-label="Cor">${Object.entries(COR).map(([k, r]) => `<button data-cor="${k}" aria-label="${maiusc(r)}" data-dica="${maiusc(r)}">${sim(k, '')}</button>`).join('')}</div>
 ${dobra('tipo', 'Tipo', op('tipo', '', 'Todos', n(() => 1)) + ts.map((t) => op('tipo', t, plural(t), n((c) => tipo(c) === t))).join(''))}
+${dobra('sub', 'Criatura', `<div class="opl">${op('sub', '', 'Todas', n((c) => c.tipo.includes('Creature')))}${ss.map((k) => op('sub', k, subPt(k), n((c) => subs(c).includes(k)))).join('')}</div>`)}
 ${dobra('set', 'Coleção', op('set', '', 'Todas', n(() => 1)) + op('set', '*', 'Minhas colabs', n((c) => c.colab), `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 6 6.300.7-4.700 4.300 1.300 6.400L12 17.200 6.400 20.400l1.300-6.400L3 9.700 9.300 9z"/></svg>`) + cs.map((s) => op('set', s, s, n((c) => colec(c) === s), icone(s))).join(''))}
 <button class="tg" data-alt="foil"><b>Só foil</b><i></i></button><button class="tg" data-alt="fora"><b>Fora dos decks</b><i></i></button><button class="bt" id="limpar" hidden>Limpar filtros</button></div>`,
   `<div class="alb"><div class="cabe"><label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/></svg><input id="f-q" type="search" placeholder="Buscar carta ou efeito" aria-label="Buscar carta ou efeito" autocomplete="off"></label><span id="conta" aria-live="polite"></span><div class="seg" role="group" aria-label="Ordenar por">${[['cor', 'Cor'], ['nome', 'Nome'], ['custo', 'Custo'], ['rar', 'Raridade'], ['caro', 'Preço']].map(([k, r]) => `<button data-od="${k}">${r}</button>`).join('')}</div></div>
@@ -1509,9 +1556,9 @@ function albumNovo(parado) {
   $$('.cr6 [data-cor]').forEach((b) => on(b, F.cor.includes(b.dataset.cor))); $('.cr6').classList.toggle('tem', F.cor.length > 0);
   $$('.tg').forEach((b) => on(b, F[b.dataset.alt])); $$('[data-od]').forEach((b) => on(b, b.dataset.od === F.ord));
   const st = F.colab ? '*' : F.set;
-  $$('.op').forEach((b) => on(b, b.dataset.vl === (b.dataset.fi === 'tipo' ? F.tipo : st)));
-  $('[data-ac=tipo] .ach>span').textContent = F.tipo ? plural(F.tipo) : 'Todos'; $('[data-ac=set] .ach>span').textContent = st === '*' ? 'Colabs' : st || 'Todas';
-  $$('.ac').forEach((x) => x.classList.toggle('usa', !!(x.dataset.ac === 'tipo' ? F.tipo : st)));
+  $$('.op').forEach((b) => on(b, b.dataset.vl === (b.dataset.fi === 'tipo' ? F.tipo : b.dataset.fi === 'sub' ? F.sub : st)));
+  $('[data-ac=tipo] .ach>span').textContent = F.tipo ? plural(F.tipo) : 'Todos'; $('[data-ac=sub] .ach>span').textContent = F.sub ? subPt(F.sub) : 'Todas'; $('[data-ac=set] .ach>span').textContent = st === '*' ? 'Colabs' : st || 'Todas';
+  $$('.ac').forEach((x) => x.classList.toggle('usa', !!(x.dataset.ac === 'tipo' ? F.tipo : x.dataset.ac === 'sub' ? F.sub : st)));
   $('#conta').textContent = pl(soma(a, q), 'carta', 'cartas'); $('#limpar').hidden = !filtrado; $('#vazio').hidden = a.length > 0; z.parentNode.parentNode.classList.toggle('caro', F.ord === 'caro');
   const antes = parado ? null : foto(z);
   const secs = []; let k0;
@@ -1540,14 +1587,16 @@ document.addEventListener('click', (x) => {
   const s = b.dataset, abre = (k) => $$('.ac').forEach((y) => { const v = y.dataset.ac === k && !y.classList.contains('on'); y.classList.toggle('on', v); $('.ach', y).setAttribute('aria-expanded', v); });
   if (s.abre) return abre(s.abre);
   if (s.od) { if (F.ord === s.od) return; F.ord = s.od; return album(); }
-  if (s.fi === 'tipo') F.tipo = s.vl; else { F.colab = s.vl === '*'; F.set = F.colab ? '' : s.vl; }
+  if (s.fi === 'tipo') { F.tipo = s.vl; if (s.vl && s.vl !== 'Criatura') F.sub = ''; }
+  else if (s.fi === 'sub') { F.sub = s.vl; if (s.vl && F.tipo && F.tipo !== 'Criatura') F.tipo = ''; }
+  else { F.colab = s.vl === '*'; F.set = F.colab ? '' : s.vl; }
   abre(''); album(); $(`[data-abre="${s.fi}"]`).focus({ preventScroll: true });
 });
 // ---------- Aba Colabs na tela grande: escolhe a colab, vê o que tem e o que falta ----------
 const setCb = (p) => SIMB[p.nome] || T[p.ids[0]].set.toLowerCase();
 function colabsNova() {
   return moldura('colabs', 'Colabs', `<div class="navl" data-mem="cb">${D.progresso.map((p, n) => { const q = p.ids.filter((i) => !T[i].falta).length; return `<button class="dk cb" data-cb="${n}" aria-label="${e(p.nome)}, ${pct(q, p.ids.length)}"><img class="bo" src="${p.booster}" alt=""><span>${barra(q, p.ids.length)}<small>${pct(q, p.ids.length)}</small></span></button>`; }).join('')}</div>`,
-  '<div class="alb cbx"><div class="cabe"></div><div class="mets" role="group" aria-label="Filtrar por raridade"></div><div class="corpo"><p class="resu" aria-live="polite"></p><div id="colg"></div><div id="fich"></div></div></div>');
+  `<div class="alb cbx"><div class="cabe"></div><div class="mets" role="group" aria-label="Filtrar por raridade"></div><div class="corpo"><div class="rl"><p class="resu" aria-live="polite"></p><div class="tps" role="group" aria-label="Ordem das cartas">${[['', 'Número'], ['barato', 'Mais baratas'], ['caro', 'Mais caras']].map(([k, r]) => `<button data-oc="${k}">${r}</button>`).join('')}</div></div><div id="colg"></div><div id="fich"></div></div></div>`);
 }
 const pecaC = new Map();
 function colabNova(parte) {
@@ -1560,7 +1609,8 @@ function colabNova(parte) {
     cascata($$('.cabe>div>*,.mets>*', alb), { y: 8, p: 28 }); encher($('.mets'));
   }
   $$('[data-ver]').forEach((b) => on(b, b.dataset.ver === C.ver)); $$('[data-rar]').forEach((b) => on(b, b.dataset.rar === C.rar));
-  $('.mets').hidden = $('.resu').hidden = fich; guias();
+  $$('[data-oc]').forEach((b) => on(b, b.dataset.oc === (C.ord || '')));
+  $('.mets').hidden = $('.rl').hidden = fich; guias();
   const corpo = $('.corpo', alb), antes = foto(z);
   if (fich) {
     z.replaceChildren(); corpo.scrollTop = 0; fichario();
@@ -1569,7 +1619,7 @@ function colabNova(parte) {
     return cascata([v], { d: 40 });
   }
   $('#fich').innerHTML = '';
-  const l = (C.ver === 'faltam' ? fal : C.ver === 'tenho' ? tem : cs).filter((c) => !C.rar || c.raridade === C.rar), r = C.rar ? PLR[C.rar].toLowerCase() : 'cartas';
+  const l = (C.ver === 'faltam' ? fal : C.ver === 'tenho' ? tem : cs).filter((c) => !C.rar || c.raridade === C.rar).sort((x, y) => (!C.ord ? 0 : C.ord === 'caro' ? (valor(y) ?? -1) - (valor(x) ?? -1) : (valor(x) ?? 1e9) - (valor(y) ?? 1e9))), r = C.rar ? PLR[C.rar].toLowerCase() : 'cartas';
   $('.resu').innerHTML = C.ver !== 'faltam' ? (l.length ? '' : `Você ainda não tem ${r} aqui.`) : !l.length ? (fal.length ? `Você já tem todas as ${r}!` : 'Coleção completa!') : `${l.length === 1 ? 'Falta <b>1</b> carta' : `Faltam <b>${l.length}</b> ${r}`}${PR ? `, cerca de <b>${brl(soma(l, (c) => valor(c) || 0))}</b> para completar` : ''}.`;
   $('.resu').hidden = !$('.resu').textContent;
   const g = document.createElement('div'); g.className = 'gt ' + C.ver;
@@ -1582,6 +1632,7 @@ function colabNova(parte) {
   if (parte) desliza(z, antes); else cascata($$('.resu,.pc', corpo), { p: 16, d: 60 });
 }
 document.addEventListener('click', (x) => {
+  const o = x.target.closest('[data-oc]'); if (o) { if ((C.ord || '') !== o.dataset.oc) { C.ord = o.dataset.oc; colabNova(true); } return; }
   const b = x.target.closest('[data-cb]'); if (!b || C.n === +b.dataset.cb) return;
   C.n = +b.dataset.cb; C.rar = ''; colabNova();
 });
@@ -1600,7 +1651,7 @@ function valoresNova() {
   const ls = [...D.decks.map((d, i) => [String(i), nomeDeck(d)]), ['fora', 'Fora dos decks']], tot = vale('');
   return moldura('valores', 'Valores', `<div class="cofr"><p>Sua coleção vale cerca de</p><div class="tot" data-total="${tot}">${brl(tot)}</div></div>
 <div class="navl" data-mem="vl"><button class="dk vs" data-vs=""><b>Tudo</b></button>${ls.map(([s, n]) => `<button class="dk vs" data-vs="${s}"><b>${e(n)}</b><small>${brl(vale(s))}</small></button>`).join('')}</div>
-<div class="prc"><button class="bt" id="precos">Atualizar preços</button><p id="aviso" role="status">Preços de ${quando()}.</p><p>É uma estimativa: preço lá de fora, com o dólar a ${brl(PR.cambio)}. No Brasil pode ser diferente. Terrenos básicos não entram.</p></div>`,
+<div class="prc"><button class="bt" id="precos">Atualizar preços</button><p id="aviso" role="status">Preços de ${quando()}.</p><p>Estimativa com o dólar a ${brl(PR.cambio)}, sem terrenos básicos.</p></div>`,
   '<div class="alb vlr"><div class="cabe"><div><h2></h2><span class="mut"></span></div><div class="seg" role="group" aria-label="Como ver"><button data-vv="grafico">Gráfico</button><button data-vv="ranking">Ranking</button></div></div><div class="tps" role="group"></div><div class="corpo"></div></div>');
 }
 function pintaValores(oque) {
@@ -1666,26 +1717,27 @@ document.addEventListener('click', (x) => {
 const VB = { k: '', todas: false }, PINO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg>';
 const noGrupo = (g, fx) => (p) => (g === 'fix' ? fx.includes(p.k) : g === 'deck' ? p.deck > 0 : !g || p.g === g);
 function glossarioTela() {
-  const bt = (k, t) => `<button class="dk lg" data-gl="${k}"><b>${t}</b><small></small></button>`;
-  return moldura('glossario', 'Glossário', `<div class="navl" data-mem="gl">${bt('', 'Tudo')}${bt('deck', 'Nos meus decks')}${bt('fix', 'Fixadas')}<hr>${GRUPOS.map(([n]) => bt(n, n)).join('')}</div>`,
-  `<div class="dic"><div class="pals"><label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/></svg><input id="g-q" type="search" placeholder="Buscar palavra ou carta" aria-label="Buscar palavra ou carta" autocomplete="off"></label><div class="pls" data-mem="pl"></div></div><div class="corpo vb" aria-live="polite"></div></div>`);
+  return moldura('glossario', 'Glossário', `<div class="pals"><label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/></svg><input id="g-q" type="search" placeholder="Buscar palavra ou carta" aria-label="Buscar palavra ou carta" autocomplete="off"></label>
+<div class="tps gls" role="group" aria-label="Quais palavras mostrar">${[['', 'Todas'], ['deck', 'Nos decks'], ['fix', 'Fixadas']].map(([k, r]) => `<button data-gl="${k}">${r}</button>`).join('')}</div><div class="pls" data-mem="pl"></div></div>`, '<div class="corpo vb" aria-live="polite"></div>');
 }
-function contaGrupos() { const fx = fixadas(), q = !!G.q.trim(); $$('[data-gl]').forEach((b) => { b.setAttribute('aria-pressed', !q && b.dataset.gl === G.g); $('small', b).textContent = PALAVRAS.filter(noGrupo(b.dataset.gl, fx)).length; }); }
+function contaGrupos() { const fx = fixadas(), q = !!G.q.trim(); $$('[data-gl]').forEach((b) => b.setAttribute('aria-pressed', !q && b.dataset.gl === G.g)); }
 function glossarioNovo(oque) {
   const z = $('.pls'), fx = fixadas(), b = norm(G.q.trim()), entrada = !z.dataset.ok, antes = VB.k; z.dataset.ok = 1;
   let ok = PALAVRAS.filter((p) => (!b || p.busca.includes(b)) && noGrupo(G.g, fx)(p));
   // Quem começa com o texto buscado vem primeiro
   if (b) { const nota = (p) => (norm(p.pt).startsWith(b) || norm(p.en).startsWith(b) ? 0 : norm(p.pt + ' ' + p.en).includes(b) ? 1 : 2); ok = [...ok].sort((x, y) => nota(x) - nota(y)); }
-  const topo = !b && !G.g ? ok.filter((p) => fx.includes(p.k)) : [], secs = b || (G.g && G.g !== 'deck') ? [['', ok]] : [['Fixadas', topo], ...GRUPOS.map(([t]) => [t, ok.filter((p) => p.g === t && !topo.includes(p))])].filter(([, l]) => l.length);
+  const topo = !b && !G.g ? ok.filter((p) => fx.includes(p.k)) : [], secs = b || G.g === 'fix' ? [['', ok]] : [['Fixadas', topo], ...GRUPOS.map(([t]) => [t, ok.filter((p) => p.g === t && !topo.includes(p))])].filter(([, l]) => l.length);
   const l = secs.flatMap(([, x]) => x);
   if (b || oque === 'grupo' || !l.some((p) => p.k === VB.k)) VB.k = l[0]?.k || '';
   contaGrupos();
-  z.innerHTML = secs.map(([t, x]) => (t ? `<h2>${t}</h2>` : '') + x.map((p) => `<button class="pa" data-pa="${e(p.k)}" aria-pressed="${p.k === VB.k}"><b>${fx.includes(p.k) ? PINO : ''}${e(p.pt)}</b>${p.en ? `<span>${e(p.en)}</span>` : ''}</button>`).join('')).join('');
+  const pal = (x) => x.map((p) => `<button class="pa" data-pa="${e(p.k)}" aria-pressed="${p.k === VB.k}"><b>${fx.includes(p.k) ? PINO : ''}${e(p.pt)}</b>${p.en ? `<span>${e(p.en)}</span>` : ''}</button>`).join('');
+  z.innerHTML = secs.map(([t, x]) => { if (!t) return pal(x); const on = x.some((p) => p.k === VB.k); return `<div class="ac${on ? ' on' : ''}" data-ac="${t}"><button class="ach" data-abre="${t}" aria-expanded="${on}"><b>${t}</b><span>${x.length}</span>${CHEV}</button><div class="acb"><div>${pal(x)}</div></div></div>`; }).join('');
   z.scrollTop = 0; $('.pa[aria-pressed=true]', z)?.scrollIntoView({ block: 'nearest' }); guias();
-  if (entrada) cascata($$('.navl .dk,.pals .busca'), { y: 8, p: 24 });
-  if (!b) cascata($$('h2,.pa', z), { y: 8, p: 14 });
+  if (entrada) cascata($$('.pals .busca,.gls button'), { y: 8, p: 24 });
+  if (!b) cascata($$('.ach,.on .pa', z), { y: 8, p: 14 });
   if (entrada || !VB.k || VB.k !== antes) explica();
 }
+const passos = (k) => (COMO[k] ? `<ol class="pss">${COMO[k].passos.map((x) => `<li>${x}</li>`).join('')}</ol>` : '');
 function explica() {
   const z = $('.vb'), p = PALAVRAS.find((x) => x.k === VB.k); lupa(null); solta(); VB.todas = false; z.scrollTop = 0;
   if (!p) {
@@ -1694,9 +1746,9 @@ function explica() {
   }
   const fx = fixadas().includes(p.k);
   z.innerHTML = `<div class="vt"><h2>${e(p.pt)}${p.en ? ` <span>${e(p.en)}</span>` : ''}</h2>${botCena(p.k)}<button class="pin" data-fx="${e(p.k)}" aria-pressed="${fx}" aria-label="Fixar ${e(p.pt)}" data-dica="${fx ? 'Tirar das fixadas' : 'Fixar'}">${PINO}</button></div>
-<p class="df">${p.def}</p><p class="exn"><b>Exemplo</b>${p.ex}</p>${p.nomes.length ? `<section class="blo"><h2>Suas cartas <span>${p.q}${!p.deck ? '' : p.deck < p.q ? ` no total, ${p.deck} nos decks` : p.q > 1 ? ', todas nos decks' : ', em um deck'}</span></h2><div class="gt"></div></section>` : p.g === 'Básico do jogo' ? '' : '<p class="mut">Nenhuma carta sua tem ainda.</p>'}`;
+<p class="df">${p.def}</p>${passos(p.k)}<p class="exn"><b>Exemplo</b>${p.ex}</p>${COMO[p.k]?.cuidado ? `<p class="exn cui"><b>Atenção</b>${COMO[p.k].cuidado}</p>` : ''}${p.nomes.length ? `<section class="blo"><h2>Suas cartas <span>${p.q}${!p.deck ? '' : p.deck < p.q ? ` no total, ${p.deck} nos decks` : p.q > 1 ? ', todas nos decks' : ', em um deck'}</span></h2><div class="gt"></div></section>` : p.g === 'Básico do jogo' ? '' : '<p class="mut">Nenhuma carta sua tem ainda.</p>'}`;
   if (p.nomes.length) suasCartas(p);
-  cascata($$('.vt,.df,.exn,.blo>h2,.vb>.mut,.gt .sel', z), { y: 12, p: 26 });
+  cascata($$('.vt,.df,.pss li,.exn,.blo>h2,.vb>.mut,.gt .sel', z), { y: 12, p: 26 });
 }
 // Mostra três fileiras de cartas; o resto vem no botão
 function suasCartas(p) {
@@ -1708,10 +1760,10 @@ function suasCartas(p) {
 }
 function escolhePalavra(k) {
   if (!k || k === VB.k) return; VB.k = k;
-  $$('.pa').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pa === k)); $('.pa[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); guias(); explica();
+  $$('.pa').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pa === k)); const gp = $(`.pa[aria-pressed=true]`)?.closest('.ac'); if (gp && !gp.classList.contains('on')) $('.ach', gp).click(); $('.pa[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); guias(); explica();
 }
 document.addEventListener('click', (x) => {
-  const b = x.target.closest('[data-gl],[data-pa],[data-fx],[data-vt]'); if (!b || !$('.dic')) return;
+  const b = x.target.closest('[data-gl],[data-pa],[data-fx],[data-vt]'); if (!b || !$('.vb')) return;
   const s = b.dataset;
   if (s.gl != null) { if (G.g === s.gl && !G.q) return; G.g = s.gl; G.q = $('#g-q').value = ''; glossarioNovo('grupo'); }
   else if (s.pa) escolhePalavra(s.pa);
@@ -1870,7 +1922,7 @@ function fimNome(n, novo) {
 }
 
 // ---------- Álbum ----------
-const VAZIO = { q: '', tipo: '', set: '', ord: 'cor', cor: [], colab: false, fora: false, foil: false };
+const VAZIO = { q: '', tipo: '', sub: '', set: '', ord: 'cor', cor: [], colab: false, fora: false, foil: false };
 let F = { ...VAZIO, ...guarda.ler('filtros', {}) };
 const peca = new Map();
 // Títulos do álbum, conforme a ordem escolhida: [chave, texto, símbolo]
@@ -1885,11 +1937,11 @@ const chaveSep = (c) => c.f + (c.foil ? ' foil' : '');
 function escolhidas() {
   const s = norm(F.q.trim());
   const co = (c) => (terreno(c) ? 99 : !c.ci.length ? 50 : c.ci.length > 1 ? 20 + c.ci.length : 'WUBRG'.indexOf(c.ci[0]));
-  const a = D.cartas.filter((c) => (!s || norm([c.nome, c.nomePt, c.ex, c.tipo, tipo(c)].join(' ')).includes(s)) && (!F.tipo || tipo(c) === F.tipo) && (!F.set || colec(c) === F.set)
+  const a = D.cartas.filter((c) => (!s || norm([c.nome, c.nomePt, c.ex, c.tipo, tipo(c), ...subs(c).map(subPt)].join(' ')).includes(s)) && (!F.tipo || tipo(c) === F.tipo) && (!F.sub || subs(c).includes(F.sub)) && (!F.set || colec(c) === F.set)
     && (!F.cor.length || F.cor.some((k) => (k === 'C' ? !c.ci.length : c.ci.includes(k)))) && (!F.colab || c.colab) && (!F.foil || c.foil) && (!F.fora || c.q > c.noDeck));
   const ord = { cor: (x, y) => co(x) - co(y) || x.cmc - y.cmc, nome: () => 0, custo: (x, y) => terreno(x) - terreno(y) || x.cmc - y.cmc, rar: (x, y) => x.basico - y.basico || PESO[y.raridade] - PESO[x.raridade], caro: (x, y) => (valor(y) ?? -1) - (valor(x) ?? -1) }[F.ord];
   a.sort((x, y) => ord(x, y) || nome(x).localeCompare(nome(y)));
-  const filtrado = F.q || F.tipo || F.set || F.cor.length || F.colab || F.fora || F.foil, q = (c) => (F.fora ? c.q - c.noDeck : c.q);
+  const filtrado = F.q || F.tipo || F.sub || F.set || F.cor.length || F.colab || F.fora || F.foil, q = (c) => (F.fora ? c.q - c.noDeck : c.q);
   return { a, q, filtrado };
 }
 function album(parado) {
@@ -2133,7 +2185,8 @@ function carta() {
 <div class="info"><button class="fechar" aria-label="Fechar">×</button><h2 id="dlgt">${e(nome(c))}</h2>${c.falta ? '' : coracao(c)}${sub ? `<p class="mut">${e(sub)}</p>` : ''}
 <div class="meta">${c.custo ? `<span>${custo(c.custo)}</span>` : ''}${c.custo2 ? `<span>Aventura ${custo(c.custo2)}</span>` : ''}<span>${tipo(c)}${c.pt != null ? ` ${e(c.pt)}/${e(c.res)}` : ''}</span>${c.basico ? '' : `<span>${RAR[c.raridade] || ''}</span>`}<span${c.colab ? ' class="colab"' : ''}>${e(colec(c))}</span></div>
 ${c.falta ? '' : `<p class="ex">${e(c.ex || 'Gera as duas cores do seu deck.')}</p>`}
-${rs(c)}<p>${c.falta ? 'Você ainda não tem esta carta.' : `Você tem <b>${c.q}</b>${c.noDeck ? `, com <b>${c.noDeck}</b> no deck` : ', fora dos decks'}.${c.foil ? ` ${c.q > 1 ? 'São' : 'É'} foil (brilhante).` : ''}${gemeas(c) ? ` Tem também ${pl(gemeas(c), 'cópia', 'cópias')} em outra versão.` : ''}`}${c.basico ? '' : ` <a href="https://www.ligamagic.com.br/?view=cards/card&amp;card=${encodeURIComponent(c.f)}" target="_blank" rel="noopener">Ver preço na LigaMagic</a>`}</p>
+${rs(c)}<p>${c.falta ? 'Você ainda não tem esta carta.' : `Você tem <b>${c.q}</b>${!c.noDeck ? ', fora dos decks' : c.noDeck < c.q ? `, e <b>${c.q - c.noDeck}</b> ${c.q - c.noDeck > 1 ? 'estão livres' : 'está livre'}` : ', em uso nos decks'}.${c.foil ? ` ${c.q > 1 ? 'São' : 'É'} foil (brilhante).` : ''}${gemeas(c) ? ` Tem também ${pl(gemeas(c), 'cópia', 'cópias')} em outra versão.` : ''}`}${c.basico ? '' : ` <a href="https://www.ligamagic.com.br/?view=cards/card&amp;card=${encodeURIComponent(c.f)}" target="_blank" rel="noopener">Ver preço na LigaMagic</a>`}</p>
+${c.falta || !c.noDeck ? '' : `<div class="nos"><span>No deck</span>${D.decks.map((d, i) => { const q = soma(d.grupos.flatMap((g) => g.itens).filter((x) => x.c === c.i), (x) => x.q); return q ? `<button data-irdeck="${i}">${e(nomeDeck(d))}${q > 1 ? ` <small>${q}×</small>` : ''}</button>` : ''; }).join('')}</div>`}
 ${k.length ? `<details${k.length < 4 ? ' open' : ''}><summary>Palavras desta carta</summary><dl>${k.map((x) => `<dt>${nomeK(x)}</dt><dd>${GL[x][1]}${botCena(x)}</dd>`).join('')}</dl></details>` : ''}
 ${c.texto && !c.basico ? `<details${c.falta ? ' open' : ''}><summary>Texto oficial em inglês</summary><p class="orig" lang="en">${e(c.texto).replace(/\{([^}]+)\}/g, (_, x) => sim(x))}</p></details>` : ''}
 ${fila.length > 1 ? '<div class="pnav"><button class="bt" data-p="-1">Anterior</button><button class="bt" data-p="1">Próxima</button></div>' : ''}</div></div>`;
@@ -2198,6 +2251,12 @@ document.addEventListener('keydown', (x) => {
   if (x.key === 'ArrowLeft') passo(-1);
 });
 
+// Da janela da carta para o deck em que ela está
+function irDeck(n) {
+  PN.n = n; guarda.por('painel', n);
+  if (location.hash === '#decks' || !location.hash) rota(); else location.hash = 'decks';
+  if (!grande.matches) setTimeout(() => { const a = $$('.deck')[n]; if (a && !a.classList.contains('aberto')) $('.abre', a)?.click(); a?.scrollIntoView({ block: 'start' }); }, 80);
+}
 // ---------- Navegação e cliques ----------
 function marcar() {
   const a = $('#abas [aria-current]'), m = $('#marca');
@@ -2227,6 +2286,7 @@ function rota() {
 document.addEventListener('click', (x) => {
   const b = x.target.closest('button');
   if (b?.dataset.cena) return abrirCena(b.dataset.cena);
+  if (b?.dataset.irdeck) return irDeck(+b.dataset.irdeck);
   if (dlg.open && (b?.matches('.fechar') || !x.target.closest('.jan'))) return fechar();
   if (!b) return;
   const s = b.dataset;
