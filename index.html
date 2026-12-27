@@ -453,8 +453,8 @@ body:has(.pn) main{grid-area:2/1;min-height:0;padding:0}
 .dk:hover:not([aria-pressed=true]){color:#fff;background:#ffffff0f}.dk:active{transform:scale(.98)}.dk[aria-pressed=true]{color:#fff}.dk[aria-pressed=true] b{font-weight:700}
 .logo{display:inline-block;height:16px;width:auto;margin-left:7px;vertical-align:-2px;filter:brightness(0) invert(1);opacity:.6;transition:opacity .2s,transform .35s var(--suave)}.dk:hover .logo,.dk[aria-pressed=true] .logo{opacity:.95}.logo:hover{transform:scale(1.22)}
 .dk.mais{display:flex;align-items:center;gap:10px;margin-top:8px;box-shadow:inset 0 0 0 1px #ffffff33;font-size:17px;line-height:1.15}.dk.mais svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .45s var(--suave)}.dk.mais:hover svg,.dk.mais[aria-pressed=true] svg{transform:rotate(90deg)}.dk.mais[aria-pressed=true]{box-shadow:none;font-weight:700}
-/* grupo Commander, separado dos decks de 60 cartas */
-.pn .gcmd{display:flex;align-items:center;gap:12px;margin:18px 14px 6px;font:700 15px/1.2 var(--sans);color:#fff}.gcmd::after{content:"";flex:1;height:1px;background:var(--fio)}
+/* títulos dos grupos: Standard e Commander */
+.pn .gcmd{display:flex;align-items:center;gap:12px;margin:18px 14px 6px;font:700 15px/1.2 var(--sans);color:#fff}.pn .gcmd:first-of-type{margin-top:4px}.gcmd::after{content:"";flex:1;height:1px;background:var(--fio)}
 .pilha.cmd h3 span{grid-row:1/3;align-self:center}@media(min-width:1001px) and (max-width:1300px){.pilha.cmd .moeda{display:none}.pilha.cmd h3{min-height:32px}}.moeda svg{width:17px;height:17px;fill:currentColor}
 .lst em .onde2{display:block;margin-top:3px;color:var(--mut);font-size:15px;line-height:1.15}
 #dica{position:fixed;left:0;top:0;z-index:30;padding:6px 13px 7px;border-radius:99px;background:#fff;color:#2b0f3d;font-weight:700;font-size:15px;line-height:1.1;white-space:nowrap;pointer-events:none;opacity:0;translate:-50% 5px;transition:opacity .16s,translate .3s var(--suave)}#dica.on{opacity:1;translate:-50% 0}
@@ -753,7 +753,7 @@ body:has(.pn) #marca{display:none}
 .sepa{grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;margin-bottom:18px}.sepa .trilho{grid-row:2;grid-column:1/-1}.lst{grid-template-columns:minmax(0,1fr);gap:7px}.lst label{min-height:58px}
 .novo .topo{padding:calc(var(--sup) + 16px) 16px 12px}.novo .topo h2{padding-left:50px}.novo .topo>p{margin-top:16px}.cors{gap:8px}.cors button{flex:1;width:auto;padding:12px 0 10px;font-size:14px}
 .temos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.temos p{display:grid;gap:3px}.pn .falta{font-size:21px}
-  .pn .gcmd{grid-column:1/-1;margin:12px 4px 0;font-size:19px}
+  .pn .gcmd{grid-column:1/-1;margin:12px 4px 0;font-size:19px}.pn .gcmd:first-of-type{margin-top:0}
 /* ---------- Coleção ---------- */
 .pn[data-aba=colecao] .cabe{grid-template-columns:minmax(0,1fr) auto}.alb .cabe>.busca{max-width:none}.busca input{height:46px;font-size:17px}.busca svg{top:14px}
 .fbt{position:relative;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff1f}.fbt svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.fbt.usa{background:#ff8cc8}.fbt.usa svg{stroke:#2b0f3d}
@@ -1466,7 +1466,7 @@ function pintaPainel(entrada) {
   if (a.dataset.nomes !== nomes) {
     a.dataset.nomes = nomes;
     const bt = (d, i) => { const k = marcaDeck(d), p = nomeDeck(d).split(' '), u = p.pop(); return `<button class="dk" data-dk="${i}"><img class="art" src="${e(arteDeck(d)?.arte)}" alt="" loading="lazy"><b>${e(p.join(' '))} <span style="white-space:nowrap;font-size:inherit">${e(u)}<img class="logo" src="https://svgs.scryfall.io/sets/${k.set}.svg" alt="Coleção ${e(k.nome)}" data-dica="${e(k.nome)}"></span></b><span>${simDeck(d)}</span><small class="inf">${d.total} cartas${PR ? `, ${brl(soma(itensDe(d), (x) => x.q * (valor(x.k) || 0)))}` : ''}</small></button>`; }, dos = (f) => D.decks.map((d, i) => (f(d) ? bt(d, i) : '')).join('');
-    a.innerHTML = dos((d) => !ehCmd(d)) + '<button class="dk mais" data-novo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Criar um novo deck</button><h2 class="gcmd">Commander</h2>' + dos(ehCmd);
+    a.innerHTML = '<h2 class="gcmd">Standard</h2>' + dos((d) => !ehCmd(d)) + '<button class="dk mais" data-novo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Criar um novo deck</button><h2 class="gcmd">Commander</h2>' + dos(ehCmd);
   }
   $$('.dk', a).forEach((b) => b.setAttribute('aria-pressed', PN.novo ? 'novo' in b.dataset : +b.dataset.dk === n));
   if (PN.novo) { z.innerHTML = novoDeck(); resultado(); cascata($$('.topo>*', z), { p: 45 }); }
