@@ -509,7 +509,7 @@ body:has(.pn) .cd.foil.viva::before{animation-play-state:paused}body:has(.pn) .c
 .lst.comp{display:block;columns:190px;column-gap:14px}
 .comp label{grid-template-columns:18px minmax(0,1fr);gap:9px;min-height:31px;padding:3px 6px;border-radius:9px;background:none;break-inside:avoid}.comp label:has(:checked){background:none}
 .comp input{left:6px;width:18px;height:18px}.comp .ck{width:18px;height:18px}.comp .ck svg{width:11px;height:11px}
-.comp em{font-size:16px;line-height:1.1}.comp em b{color:#ff9dcd}.comp em small{margin-left:5px}.comp em .foilt{margin-left:5px;font-size:13px}
+.comp em{font-size:16px;line-height:1.1}.comp em small{margin-left:5px}.comp em .foilt{margin-left:5px;font-size:13px}
 /* criar um novo deck */
 .novo{grid-template-rows:auto minmax(0,1fr)}
 .novo .topo{padding:17px 24px 14px 26px}.novo .topo>p{margin-top:3px;color:var(--mut)}
@@ -1509,12 +1509,11 @@ function mesaNova(n) {
   }
   guias();
 }
-// Lista compacta: todas as cartas juntas, em ordem alfabética, com a primeira de cada letra marcada
+// Lista compacta: todas as cartas juntas, em ordem alfabética
 function compacta(n, it, f) {
-  let letra = '';
   return `<div class="lst comp">${it.map((x) => ({ ...x, t: nome(x.k) })).sort((a, b) => a.t.localeCompare(b.t, 'pt')).map((x) => {
-    const l = norm(x.t[0]), nova = l !== letra, v = chaveSep(x.k); letra = l;
-    return `<label><input type="checkbox" id="s${n}-${x.c}" data-n="${n}" value="${e(v)}"${f.includes(v) ? ' checked' : ''}><i class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i><em>${nova ? `<b>${e(x.t[0])}</b>` : e(x.t[0])}${e(x.t.slice(1))}${x.q > 1 ? `<small>${x.q}×</small>` : ''}${x.k.foil ? '<span class="foilt">Foil</span>' : ''}</em></label>`;
+    const v = chaveSep(x.k);
+    return `<label><input type="checkbox" id="s${n}-${x.c}" data-n="${n}" value="${e(v)}"${f.includes(v) ? ' checked' : ''}><i class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i><em>${e(x.t)}${x.q > 1 ? `<small>${x.q}×</small>` : ''}${x.k.foil ? '<span class="foilt">Foil</span>' : ''}</em></label>`;
   }).join('')}</div>`;
 }
 function grupoTipo(it) { const m = {}; for (const x of it) (m[x.cmd ? 'Comandante' : tipo(x.k)] ??= []).push(x); return Object.entries(m).sort(([a], [b]) => (a === 'Terreno') - (b === 'Terreno')); }
