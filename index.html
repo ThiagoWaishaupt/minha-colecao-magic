@@ -504,6 +504,12 @@ body:has(.pn) .cd.foil.viva::before{animation-play-state:paused}body:has(.pn) .c
 .mini{display:block;width:40px;height:40px;border-radius:10px;overflow:hidden;background:#ffffff1a}.mini img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transform:scale(1.5);transform-origin:50% 24%}
 .lst em{font-style:normal;font-size:17px;line-height:1.18}.lst em small{margin-left:7px;color:#ff9dcd;font-weight:700;font-size:15px;white-space:nowrap}.lst em .foilt{margin-left:7px;font-size:14px}.cst{white-space:nowrap;font-size:15px}.cst .ms{margin:0 0 0 2px}
 .lst label:has(:checked){background:#ffffff08}.lst :checked~:is(.mini,em,.cst){opacity:.42}.lst :checked~em{text-decoration:line-through;text-decoration-color:#ff8cc4;text-decoration-thickness:2px}.mini,.lst em,.cst{transition:opacity .3s}
+/* lista compacta, em ordem alfabética */
+.sbt{display:flex;gap:8px}.sepa .bt[aria-pressed=true]{background:#fff;border-color:#fff;color:#2b0f3d}
+.lst.comp{display:block;columns:190px;column-gap:14px}
+.comp label{grid-template-columns:18px minmax(0,1fr);gap:9px;min-height:31px;padding:3px 6px;border-radius:9px;background:none;break-inside:avoid}.comp label:has(:checked){background:none}
+.comp input{left:6px;width:18px;height:18px}.comp .ck{width:18px;height:18px}.comp .ck svg{width:11px;height:11px}
+.comp em{font-size:16px;line-height:1.1}.comp em b{color:#ff9dcd}.comp em small{margin-left:5px}.comp em .foilt{margin-left:5px;font-size:13px}
 /* criar um novo deck */
 .novo{grid-template-rows:auto minmax(0,1fr)}
 .novo .topo{padding:17px 24px 14px 26px}.novo .topo>p{margin-top:3px;color:var(--mut)}
@@ -751,7 +757,7 @@ body:has(.pn) #marca{display:none}
 .pn .pilhas{display:block;padding:0}.pn .pilha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;max-width:none;margin-bottom:26px}.pilha .sel+.sel{margin:0}.pilha .sel:has(.viva),.pilha .sel:has(:focus-visible){transform:none}.pilha:has(.viva) .sel:not(:has(.viva)){filter:none}
 .pn .pilha h3{grid-column:1/-1;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:0 11px;margin:0}.pn .pilha h3>*{grid-row:1;align-self:center;margin:0}.pn .pilha h3 span{font-size:16px}.pn .moeda{width:30px;height:30px;font-size:16px}
 .tlin{margin:0 16px;padding:12px 4px;font-size:16px}.tlin b{flex-basis:100%;margin:0 0 4px}.tlin button{min-height:38px;padding:0 15px;background:#ffffff14;color:#fff}
-.sepa{grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;margin-bottom:18px}.sepa .trilho{grid-row:2;grid-column:1/-1}.lst{grid-template-columns:minmax(0,1fr);gap:7px}.lst label{min-height:58px}
+.sepa{grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;margin-bottom:18px}.sepa .trilho{grid-row:2;grid-column:1/-1}.lst{grid-template-columns:minmax(0,1fr);gap:7px}.lst label{min-height:58px}.sepa .sbt .bt{padding:0 13px;font-size:15px}.lst.comp{columns:2;column-gap:8px}.comp label{min-height:34px;padding:3px 2px;gap:7px}.comp input{left:2px}.comp em{font-size:15px}
 .novo .topo{padding:calc(var(--sup) + 16px) 16px 12px}.novo .topo h2{padding-left:50px}.novo .topo>p{margin-top:16px}.cors{gap:8px}.cors button{flex:1;width:auto;padding:12px 0 10px;font-size:14px}
 .temos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.temos p{display:grid;gap:3px}.pn .falta{font-size:21px}
   .pn .gcmd{grid-column:1/-1;margin:12px 4px 0;font-size:19px}.pn .gcmd:first-of-type{margin-top:0}
@@ -1497,11 +1503,19 @@ function mesaNova(n) {
     z.innerHTML = `<div class="tps" role="group" aria-label="Mostrar só um tipo">${[['', 'Tudo', it], ...g.map(([k, l]) => [k, PLURAL[k] || (k === 'Terreno' ? 'Terrenos' : k), l])].map(([k, r, l]) => `<button data-tp="${k}" aria-pressed="${PN.tipo === k}">${r}<small>${qts(l)}</small></button>`).join('')}</div><div id="tpz"></div>`;
     porTipo(n);
   } else {
-    const f = guarda.ler('sep' + n, []);
-    z.innerHTML = `<div class="sepa"><b id="sep${n}" aria-live="polite"></b><div class="trilho"><i id="sepb${n}"></i></div><button class="bt" data-zera="${n}">Desmarcar tudo</button></div>${D.decks[n].grupos.map((g) => `<section class="blo"><h2>${e(g.nome)} <span>${qts(g.itens)}</span></h2><div class="lst">${g.itens.map((x) => { const c = T[x.c]; return `<label><input type="checkbox" id="s${n}-${x.c}" data-n="${n}" value="${e(chaveSep(c))}"${f.includes(chaveSep(c)) ? ' checked' : ''}><i class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i><span class="mini"><img src="${e(c.img.replace('/normal/', '/small/'))}" alt="" loading="lazy"></span><em>${e(nome(c))}${x.q > 1 ? `<small>${x.q}×</small>` : ''}${c.foil ? '<span class="foilt">Foil</span>' : ''}${ehCmd(D.decks[n]) ? ondeEsta({ ...x, k: c }) : ''}</em><span class="cst">${custo(c.custo)}</span></label>`; }).join('')}</div></section>`).join('')}`;
+    const f = guarda.ler('sep' + n, []), comp = guarda.ler('compacta', false);
+    z.innerHTML = `<div class="sepa"><b id="sep${n}" aria-live="polite"></b><div class="trilho"><i id="sepb${n}"></i></div><div class="sbt"><button class="bt" data-comp="${n}" aria-pressed="${comp}">Compacta</button><button class="bt" data-zera="${n}">Desmarcar tudo</button></div></div>${comp ? compacta(n, it, f) : D.decks[n].grupos.map((g) => `<section class="blo"><h2>${e(g.nome)} <span>${qts(g.itens)}</span></h2><div class="lst">${g.itens.map((x) => { const c = T[x.c]; return `<label><input type="checkbox" id="s${n}-${x.c}" data-n="${n}" value="${e(chaveSep(c))}"${f.includes(chaveSep(c)) ? ' checked' : ''}><i class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i><span class="mini"><img src="${e(c.img.replace('/normal/', '/small/'))}" alt="" loading="lazy"></span><em>${e(nome(c))}${x.q > 1 ? `<small>${x.q}×</small>` : ''}${c.foil ? '<span class="foilt">Foil</span>' : ''}${ehCmd(D.decks[n]) ? ondeEsta({ ...x, k: c }) : ''}</em><span class="cst">${custo(c.custo)}</span></label>`; }).join('')}</div></section>`).join('')}`;
     conta(n); cascata($$('.sepa,.blo h2,.lst label', z), { p: 14 });
   }
   guias();
+}
+// Lista compacta: todas as cartas juntas, em ordem alfabética, com a primeira de cada letra marcada
+function compacta(n, it, f) {
+  let letra = '';
+  return `<div class="lst comp">${it.map((x) => ({ ...x, t: nome(x.k) })).sort((a, b) => a.t.localeCompare(b.t, 'pt')).map((x) => {
+    const l = norm(x.t[0]), nova = l !== letra, v = chaveSep(x.k); letra = l;
+    return `<label><input type="checkbox" id="s${n}-${x.c}" data-n="${n}" value="${e(v)}"${f.includes(v) ? ' checked' : ''}><i class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></i><em>${nova ? `<b>${e(x.t[0])}</b>` : e(x.t[0])}${e(x.t.slice(1))}${x.q > 1 ? `<small>${x.q}×</small>` : ''}${x.k.foil ? '<span class="foilt">Foil</span>' : ''}</em></label>`;
+  }).join('')}</div>`;
 }
 function grupoTipo(it) { const m = {}; for (const x of it) (m[x.cmd ? 'Comandante' : tipo(x.k)] ??= []).push(x); return Object.entries(m).sort(([a], [b]) => (a === 'Terreno') - (b === 'Terreno')); }
 function porTipo(n) {
@@ -2449,6 +2463,7 @@ document.addEventListener('click', (x) => {
   else if (s.alt) { F[s.alt] = !F[s.alt]; album(); }
   else if (b.id === 'limpar' || s.limpa) limpar();
   else if (b.id === 'mais') { const h = $$('#cbs [hidden]'); h.forEach((y, i) => { y.hidden = false; anima(y, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: i * 40 }); encher(y); }); b.remove(); }
+  else if (s.comp) { guarda.por('compacta', !guarda.ler('compacta', false)); mesa(+s.comp); $(`[data-comp="${s.comp}"]`).focus({ preventScroll: true }); }
   else if (s.zera) { guarda.por('sep' + s.zera, []); mesa(+s.zera); }
 });
 document.addEventListener('submit', (x) => { const f = x.target; if (f.dataset.nome) { x.preventDefault(); fimNome(+f.dataset.nome, $('input', f).value.trim()); } });
